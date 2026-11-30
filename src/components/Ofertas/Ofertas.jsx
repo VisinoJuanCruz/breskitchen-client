@@ -1,36 +1,40 @@
-import React, { useState,useEffect } from 'react';
-import CakeCard from '../Cards/CakeCard.jsx';
-import axios from 'axios'
-import './ofertas.css';
- import { API_URL } from "../../api/config.js";
 
-const Ofertas = ( {isLoggedIn}) => {
-  
-  const [oferCakes, setOferCakes] = useState([])
+import React from "react";
+import CakeCard from "../Cards/CakeCard.jsx";
+import "./ofertas.css";
 
-  useEffect(() => {
-    const fetchOferCakes = async () => {
-      try {
-        const response = await axios.get(`${API_URL}/api/ofer-cakes`);
-        setOferCakes(response.data);
-      } catch (error) {
-        console.error('Error al obtener la lista tortas en oferta', error);
-      }
-    };
-    fetchOferCakes();
-  }, []);
+const Ofertas = ({
+  isLoggedIn,
+  cakes = [],
+  loading = false,
+}) => {
+  const oferCakes = cakes.filter(
+    (cake) => cake.ofer === true
+  );
 
-  console.log(oferCakes)
   return (
-    
     <div className="ofertas-container">
-        <h2 className="ofertas-title">Nuestros productos en oferta</h2>
-      <div className="ofertas-list-container">
-        {oferCakes.map((item, index) => (
-          <CakeCard item={item} isLoggedIn={isLoggedIn} />
-        ))}
-      </div>
-     
+      <h2 className="ofertas-title">
+        Nuestros productos en oferta
+      </h2>
+
+      {loading ? (
+        <p className="text-center">Cargando ofertas...</p>
+      ) : oferCakes.length === 0 ? (
+        <p className="text-center">
+          Actualmente no hay productos en oferta.
+        </p>
+      ) : (
+        <div className="ofertas-list-container">
+          {oferCakes.map((item) => (
+            <CakeCard
+              key={item._id}
+              item={item}
+              isLoggedIn={isLoggedIn}
+            />
+          ))}
+        </div>
+      )}
     </div>
   );
 };

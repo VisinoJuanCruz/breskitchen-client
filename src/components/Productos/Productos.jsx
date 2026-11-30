@@ -1,109 +1,105 @@
-import React, { useState, useEffect } from 'react';
-import CakeCard from '../Cards/CakeCard.jsx';
-import axios from 'axios'
-import './productos.css';
- import { API_URL } from "../../api/config.js";
 
-const Productos = ({isLoggedIn}) => {
-  const [cakes, setCakes] = useState([]);
-  const [searchTerm, setSearchTerm] = useState('');
-  
-  useEffect(() => {
-    const fetchCakes = async () => {
-      try {
-        const response = await axios.get(`${API_URL}/api/cakes`);
-        // Sanitizar cakes: quitar ingredientes nulos y asegurar campos mínimos
-        const sanitized = response.data.map((cake) => ({
-          ...cake,
-          ingredients: Array.isArray(cake.ingredients)
-            ? cake.ingredients.filter((ing) => ing != null)
-            : [],
-          name: cake.name || '',
-          category: cake.category || 'sin categoria',
-        }));
-        setCakes(sanitized);
-      } catch (error) {
-        console.error('Error al obtener la lista de tortas', error);
-      }
-    };
-    fetchCakes();
-  }, [API_URL]); // <-- Añadir API_URL a la lista de dependencias
+import React, { useMemo, useState } from "react";
+import CakeCard from "../Cards/CakeCard.jsx";
+import "./productos.css";
 
-  const filterByCategory = (category) => {
-    const filteredCakes = cakes.filter((cake) => {
-      if (searchTerm.trim() === '') {
-        return true;
-      }
-      return cake.name.toLowerCase().includes(searchTerm.toLowerCase());
+const Productos = ({
+  isLoggedIn,
+  cakes = [],
+  loading = false,
+}) => {
+  const [searchTerm, setSearchTerm] = useState("");
+
+  const normalizedSearch = searchTerm.trim().toLowerCase();
+
+  const filteredCakes = useMemo(() => {
+    return cakes.filter((cake) => {
+      const searchableText = [
+        cake.name,
+        cake.description,
+        cake.category,
+      ]
+        .filter(Boolean)
+        .join(" ")
+        .toLowerCase();
+
+      return searchableText.includes(normalizedSearch);
     });
-    return filteredCakes.filter((cake) =>
-      cake.category.toLowerCase().includes(category.toLowerCase())
-    );
+  }, [cakes, normalizedSearch]);
+
+  const uniqueCategories = useMemo(() => {
+    return [
+      ...new Set(
+        filteredCakes.map(
+          (cake) => cake.category?.trim() || "sin categoria"
+        )
+      ),
+    ].reverse();
+  }, [filteredCakes]);
+
+  const getCategoryTitle = (category) => {
+    const title =
+      category.charAt(0).toUpperCase() + category.slice(1);
+
+    if (title.toLowerCase().endsWith("s")) return title;
+
+    return title + (/[aeiouáéíóú]$/i.test(title) ? "s" : "es");
   };
 
-  function esVocal(letra) {
-    return "aeiou".indexOf(letra.toLowerCase()) !== -1;
-  }
-
-  const renderProductsByCategory = (category) => {
-    const filteredCakes = filterByCategory(category);
-    
+  if (loading) {
     return (
-      filteredCakes.length !== 0 ? (
-        <div key={category} className="">
-          <h2 className="category-title">
-            {category.charAt(0).toUpperCase() + category.slice(1)}
-            {esVocal(category.charAt(category.length - 1)) ? "s" : "es"}
-          </h2>
-          <div className="productos-list-container">
-            {filteredCakes.map((item, index) => (
-              <CakeCard
-                className="productos-list-item"
-                item={item}
-                isLoggedIn={isLoggedIn}
-                key={item.id || index}
-              />
-            ))}
-          </div>
-        </div>
-      ) : (
-        <></>
-      )
+      <div className="productos-container">
+        <h2 className="productos-title">Nuestros Productos</h2>
+        <p className="text-center">Cargando productos...</p>
+      </div>
     );
-  };
-
-  const isEmpty = (searchTerm, cakes) => {
-    return cakes.every((cake) => {
-      if (searchTerm.trim() === '') {
-        return true;
-      }
-      return !cake.name.toLowerCase().includes(searchTerm.toLowerCase());
-    });
-  };
-
-  const uniqueCategories = [...new Set(cakes.map((cake) => cake.category || 'sin categoria'))];
-
-  const noProductsFound = isEmpty(searchTerm, cakes);
+  }
 
   return (
     <div className="productos-container">
       <h2 className="productos-title">Nuestros Productos</h2>
+
       <div className="search-input">
         <input
           type="text"
-          placeholder="Buscar productos...🔎"
+          placeholder="Buscar productos... 🔎"
           value={searchTerm}
-          onChange={(e) => setSearchTerm(e.target.value)}
+          onChange={(event) => setSearchTerm(event.target.value)}
         />
       </div>
-      
-      {noProductsFound && searchTerm.trim() !== '' ? 
-        <h2 className="no-products-message">No se encontraron productos</h2>
-      : uniqueCategories.reverse().map((category) =>
-        renderProductsByCategory(category)
+
+      {filteredCakes.length === 0 ? (
+        <h2 className="no-products-message">
+          No se encontraron productos
+        </h2>
+      ) : (
+        uniqueCategories.map((category) => {
+          const categoryCakes = filteredCakes.filter(
+            (cake) =>
+              (cake.category?.trim() || "sin categoria") === category
+          );
+
+          return (
+            <section key={category}>
+              <h2 className="category-title">
+                {getCategoryTitle(category)}
+              </h2>
+
+              <div className="productos-list-container">
+                {categoryCakes.map((item) => (
+                  <CakeCard
+                    key={item._id}
+                    item={item}
+                    isLoggedIn={isLoggedIn}
+                  />
+                ))}
+              </div>
+            </section>
+          );
+        })
       )}
     </div>
   );
-}
+};
 
 export default Productos;

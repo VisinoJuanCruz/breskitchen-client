@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { BrowserRouter as Router, Route, Routes } from "react-router-dom";
 import axios from "axios";
 import "./app.css";
@@ -20,7 +20,6 @@ import ListaDePrecios from "./components/ListaDePrecios/ListaDePrecios.jsx";
 import Footer from "./components/Footer/Footer.jsx";
 
 import { API_URL } from "./api/config.js";
-
 function App() {
   const [isLoggedIn, setIsLoggedIn] = useState(
     () => localStorage.getItem("isLoggedIn") === "true",
@@ -29,20 +28,30 @@ function App() {
   const [cakes, setCakes] = useState([]);
   const [cakesLoading, setCakesLoading] = useState(true);
 
+  const fetchCakes = useCallback(async (signal) => {
+    try {
+      const response = await axios.get(`${API_URL}/api/cakes`, {
+        signal,
+      });
+
+      setCakes(Array.isArray(response.data) ? response.data : []);
+    } catch (error) {
+      if (!signal?.aborted) {
+        console.error("Error al actualizar las recetas:", error);
+      }
+
+      throw error;
+    }
+  }, []);
+
   useEffect(() => {
     const controller = new AbortController();
 
-    const fetchCakes = async () => {
+    const loadCakes = async () => {
       try {
-        const response = await axios.get(`${API_URL}/api/cakes`, {
-          signal: controller.signal,
-        });
-
-        setCakes(Array.isArray(response.data) ? response.data : []);
+        await fetchCakes(controller.signal);
       } catch (error) {
-        if (!controller.signal.aborted) {
-          console.error("Error al obtener la lista de tortas:", error);
-        }
+        // El error ya fue registrado en fetchCakes.
       } finally {
         if (!controller.signal.aborted) {
           setCakesLoading(false);
@@ -66,13 +75,13 @@ function App() {
       }
     };
 
-    fetchCakes();
+    loadCakes();
     checkAuthentication();
 
     return () => {
       controller.abort();
     };
-  }, []);
+  }, [fetchCakes]);
 
   // Productos que están en oferta.
   // Se calculan a partir de cakes, sin mantener otro estado duplicado.
@@ -134,12 +143,24 @@ function App() {
 
                 <Route
                   path="/productos"
-                  element={<Productos isLoggedIn={isLoggedIn} />}
+                  element={
+                    <Productos
+                      isLoggedIn={isLoggedIn}
+                      cakes={cakes}
+                      loading={cakesLoading}
+                    />
+                  }
                 />
 
                 <Route
                   path="/ofertas"
-                  element={<Ofertas isLoggedIn={isLoggedIn} />}
+                  element={
+                    <Ofertas
+                      isLoggedIn={isLoggedIn}
+                      cakes={cakesInOfer}
+                      loading={cakesLoading}
+                    />
+                  }
                 />
 
                 <Route path="/stock" element={<Stock />} />
@@ -150,7 +171,10 @@ function App() {
 
                 <Route path="/recipes" element={<Recipes />} />
 
-                <Route path="/editar-receta/:id" element={<EditRecipe />} />
+                <Route
+                  path="/editar-receta/:id"
+                  element={<EditRecipe onRecipeUpdated={fetchCakes} />}
+                />
 
                 <Route
                   path="/login"
@@ -159,7 +183,22 @@ function App() {
 
                 <Route
                   path="/price-list"
-                  element={<ListaDePrecios isLoggedIn={isLoggedIn} />}
+                  element={
+                    <ListaDePrecios
+                      isLoggedIn={isLoggedIn}
+                      cakes={cakes}
+                      cakesLoading={cakesLoading}
+                      onCakeUpdated={(updatedCake) => {
+                        setCakes((previousCakes) =>
+                          previousCakes.map((cake) =>
+                            String(cake._id) === String(updatedCake._id)
+                              ? { ...cake, ...updatedCake }
+                              : cake,
+                          ),
+                        );
+                      }}
+                    />
+                  }
                 />
 
                 <Route

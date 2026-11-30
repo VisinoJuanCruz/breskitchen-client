@@ -42,5 +42,5 @@ export async function checkAuth() {
     credentials: "include",
   });
 
-  return response.data;
+  return response.json();
 }

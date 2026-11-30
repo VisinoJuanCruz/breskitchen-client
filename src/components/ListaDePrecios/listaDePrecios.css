@@ -80,3 +80,34 @@
   background-color:#de4f33;
   color: white; 
 }
+
+
+.price-list-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.price-list-table th[onclick] {
+  cursor: pointer;
+  user-select: none;
+}
+
+.editable-price {
+  cursor: pointer;
+}
+
+.price-edit-container {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.price-edit-container input {
+  width: 100px;
+  min-width: 0;
+}
+
+.price-edit-container button {
+  cursor: pointer;
+}

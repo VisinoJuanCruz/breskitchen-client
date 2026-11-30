@@ -1,4 +1,3 @@
-
 import React, { useState, useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import Swal from "sweetalert2";
@@ -55,7 +54,7 @@ const getUnitLabel = (unit) => {
   return labels[unit] || unit;
 };
 
-const EditRecipe = () => {
+const EditRecipe = ({ onRecipeUpdated }) => {
   const MySwal = withReactContent(Swal);
   const { id } = useParams();
   const navigate = useNavigate();
@@ -365,6 +364,8 @@ const EditRecipe = () => {
 
       await recipeApi.update(id, formData);
 
+      await onRecipeUpdated();
+
       await MySwal.fire({
         title: "Receta modificada con éxito",
         icon: "success",
@@ -546,11 +547,7 @@ const EditRecipe = () => {
           <label>Seleccionar nueva imagen:</label>
           <br />
 
-          <input
-            type="file"
-            accept="image/*"
-            onChange={handleImageChange}
-          />
+          <input type="file" accept="image/*" onChange={handleImageChange} />
         </div>
 
         <div>
@@ -621,18 +618,11 @@ const EditRecipe = () => {
                     const ingredientDetail =
                       typeof ing.ingredient === "object"
                         ? ing.ingredient
-                        : ingredientList.find(
-                            (i) => i._id === ingredientId,
-                          );
+                        : ingredientList.find((i) => i._id === ingredientId);
 
                     return (
-                      <div
-                        key={ingredientId}
-                        className="stage-ingredient-item"
-                      >
-                        <label>
-                          {ingredientDetail?.name || "Ingrediente"}
-                        </label>
+                      <div key={ingredientId} className="stage-ingredient-item">
+                        <label>{ingredientDetail?.name || "Ingrediente"}</label>
 
                         <div className="ingredient-controls">
                           <input
@@ -652,9 +642,7 @@ const EditRecipe = () => {
 
                           <select
                             value={
-                              ing.quantityUnit ||
-                              ingredientDetail?.unit ||
-                              ""
+                              ing.quantityUnit || ingredientDetail?.unit || ""
                             }
                             onChange={(e) =>
                               handleQuantityUnitChange(
@@ -665,13 +653,13 @@ const EditRecipe = () => {
                             }
                             disabled={!ingredientDetail}
                           >
-                            {getCompatibleUnits(
-                              ingredientDetail?.unit,
-                            ).map((unit) => (
-                              <option key={unit} value={unit}>
-                                {getUnitLabel(unit)}
-                              </option>
-                            ))}
+                            {getCompatibleUnits(ingredientDetail?.unit).map(
+                              (unit) => (
+                                <option key={unit} value={unit}>
+                                  {getUnitLabel(unit)}
+                                </option>
+                              ),
+                            )}
                           </select>
 
                           <button
@@ -701,22 +689,15 @@ const EditRecipe = () => {
                     defaultValue=""
                     onChange={(e) => {
                       if (e.target.value) {
-                        handleAddIngredientToStage(
-                          stage,
-                          e.target.value,
-                        );
+                        handleAddIngredientToStage(stage, e.target.value);
                         e.target.value = "";
                       }
                     }}
                   >
-                    <option value="">
-                      Seleccionar ingrediente...
-                    </option>
+                    <option value="">Seleccionar ingrediente...</option>
 
                     {ingredientList.map((ingredient) => {
-                      const isAlreadyAdded = ingredientsByStage[
-                        stage
-                      ].some(
+                      const isAlreadyAdded = ingredientsByStage[stage].some(
                         (ing) => ing.ingredient === ingredient._id,
                       );
 
