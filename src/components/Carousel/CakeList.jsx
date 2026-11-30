@@ -1,14 +1,12 @@
-import CakeCard from '../Cards/CakeCard.jsx';
-import React, { useState, useEffect } from 'react';
-import Spinner from 'react-bootstrap/Spinner';
+import React, { useState, useEffect } from "react";
+import CakeCard from "../Cards/CakeCard.jsx";
+import Spinner from "react-bootstrap/Spinner";
+import "./cakelist.css";
 
-import './cakelist.css';
-
-const CakeList = ({ cakes, isLoggedIn }) => {
+const CakeList = ({ cakes, isLoggedIn, loading = false }) => {
   const [startIndex, setStartIndex] = useState(0);
   const [visibleCards, setVisibleCards] = useState(4);
 
-  // Añadir un efecto para ajustar el número de tarjetas visibles en función del ancho de la pantalla.
   useEffect(() => {
     const updateVisibleCards = () => {
       if (window.innerWidth < 450) {
@@ -22,42 +20,57 @@ const CakeList = ({ cakes, isLoggedIn }) => {
       }
     };
 
-    // Llama a la función para establecer el valor inicial según el ancho de la pantalla.
     updateVisibleCards();
+    window.addEventListener("resize", updateVisibleCards);
 
-    // Agrega un listener para ajustar el valor cuando cambie el tamaño de la ventana.
-    window.addEventListener('resize', updateVisibleCards);
-
-    // Limpia el listener cuando el componente se desmonta.
     return () => {
-      window.removeEventListener('resize', updateVisibleCards);
+      window.removeEventListener("resize", updateVisibleCards);
     };
   }, []);
 
-  const handleLoadMore = () => {
-    // Calcula el índice de inicio para mostrar las siguientes tarjetas
-    const nextIndex = startIndex + visibleCards;
+  useEffect(() => {
+    setStartIndex(0);
+  }, [cakes]);
 
-    // Asegúrate de que no se muestren más tarjetas de las disponibles
-    if (nextIndex <= cakes.length) {
-      setStartIndex(nextIndex);
-    }
+  const handleLoadMore = () => {
+    setStartIndex((currentIndex) =>
+      Math.min(currentIndex + visibleCards, cakes.length)
+    );
   };
 
-  if (!cakes.length) return 
-  <Spinner animation="border" role="status">
-    <span className="visually-hidden">Loading...</span>
-  </Spinner>;
+  if (loading) {
+    return (
+      <div className="cake-list__status" role="status">
+        <Spinner animation="border" />
+        <span className="visually-hidden">Cargando productos...</span>
+      </div>
+    );
+  }
+
+  if (!cakes?.length) {
+    return <p className="cake-list__status">No hay productos para mostrar.</p>;
+  }
 
   return (
     <div className="cake-list-container">
       <div className="cake-list">
-        {cakes.slice(startIndex, startIndex + visibleCards).map((item, index) => (
-          <CakeCard key={index} item={item} isLoggedIn={isLoggedIn} />
-        ))}
+        {cakes
+          .slice(startIndex, startIndex + visibleCards)
+          .map((item) => (
+            <CakeCard
+              key={item._id}
+              item={item}
+              isLoggedIn={isLoggedIn}
+            />
+          ))}
       </div>
+
       {startIndex + visibleCards < cakes.length && (
-        <button className="load-more-button" onClick={handleLoadMore}>
+        <button
+          className="load-more-button"
+          onClick={handleLoadMore}
+          type="button"
+        >
           Mostrar más
         </button>
       )}

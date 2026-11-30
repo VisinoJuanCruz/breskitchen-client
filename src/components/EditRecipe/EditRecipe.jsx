@@ -72,6 +72,12 @@ const EditRecipe = ({ onRecipeUpdated }) => {
     ingredients: [],
     discountRate: 0,
     category: "",
+
+    // Producción
+    yieldQuantity: 1,
+    yieldUnit: "unidad",
+    yieldName: "",
+
     carousel: false,
     outstanding: false,
   });
@@ -105,7 +111,12 @@ const EditRecipe = ({ onRecipeUpdated }) => {
       try {
         const recipe = await recipeApi.getOne(id);
 
-        setCakeData(recipe);
+        setCakeData({
+          ...recipe,
+          yieldQuantity: recipe.yieldQuantity ?? 1,
+          yieldUnit: recipe.yieldUnit ?? "unidad",
+          yieldName: recipe.yieldName ?? "",
+        });
 
         const byStage = {
           masa: [],
@@ -357,6 +368,10 @@ const EditRecipe = ({ onRecipeUpdated }) => {
       formData.append("carousel", cakeData.carousel);
       formData.append("outstanding", cakeData.outstanding);
       formData.append("ingredients", JSON.stringify(allIngredients));
+      // Datos de producción
+      formData.append("yieldQuantity", Number(cakeData.yieldQuantity));
+      formData.append("yieldUnit", cakeData.yieldUnit);
+      formData.append("yieldName", cakeData.yieldName);
 
       if (imageFile) {
         formData.append("image", imageFile);
@@ -559,6 +574,55 @@ const EditRecipe = ({ onRecipeUpdated }) => {
             value={cakeData.category}
             onChange={handleCakeChange}
             required
+          />
+        </div>
+
+        <hr />
+
+        <hr />
+
+        <h3>Producción</h3>
+
+        <div>
+          <label>Esta receta produce:</label>
+          <br />
+          <input
+            type="number"
+            min="1"
+            step="any"
+            name="yieldQuantity"
+            value={cakeData.yieldQuantity}
+            onChange={handleCakeChange}
+            required
+          />
+        </div>
+
+        <div>
+          <label>Unidad:</label>
+          <br />
+          <select
+            name="yieldUnit"
+            value={cakeData.yieldUnit}
+            onChange={handleCakeChange}
+            required
+          >
+            <option value="unidad">Unidad</option>
+            <option value="porción">Porción</option>
+            <option value="docena">Docena</option>
+            <option value="kg">Kg</option>
+            <option value="g">Gramos</option>
+          </select>
+        </div>
+
+        <div>
+          <label>Nombre del producto:</label>
+          <br />
+          <input
+            type="text"
+            name="yieldName"
+            value={cakeData.yieldName}
+            onChange={handleCakeChange}
+            placeholder="Ej: Budín de vainilla"
           />
         </div>
 

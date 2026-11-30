@@ -1,38 +1,28 @@
-.carousel{
-  width: 800px;
-  
+.carousel {
+  width: min(800px, 100%);
+  margin: 0 auto;
 }
+
 .carousel img {
-  width: 100%; /* Ancho deseado */
-  border:5px solid white;
-  
-  min-height: 400px;
-  max-height: 400px; /* Alto deseado */
-  object-fit: cover; /* Ajustar el tamaño de fondo */
+  width: 100%;
+  min-height: 250px;
+  max-height: 400px;
+  object-fit: cover;
+  border: 5px solid white;
+  box-sizing: border-box;
 }
-.carousel-info{
-  color:white;
+
+.carousel-info {
+  color: white;
   background-color: rgba(0, 0, 0, 0.309);
   border-radius: 15px;
   text-shadow: 2px 2px 2px black;
   box-shadow: 1px 1px 10px black;
 }
 
-  
-
-  @media (max-width: 850px) {
-    .carousel{
-      width: 600px;
-    }
+@media (max-width: 600px) {
+  .carousel img {
+    min-height: 200px;
+    max-height: 300px;
   }
-
-  @media (max-width: 450px) {
-    .carousel{
-      width: 350px;
-    }
-  }
-
-
-  
- 
-  
+}

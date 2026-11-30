@@ -1,11 +1,12 @@
-
 import React from "react";
 import { Link } from "react-router-dom";
 import "./cakecard.css";
 import Swal from "sweetalert2";
 
 export default function CakeCard({ item, isLoggedIn }) {
-  const className = `card-text ${item.oferta ? "en-oferta" : ""}`;
+  const priceClassName = `product-card__price ${
+    item.ofer ? "en-oferta" : ""
+  }`;
 
   const getFinalPrice = (product) => {
     const price = Number(product.price) || 0;
@@ -55,8 +56,7 @@ export default function CakeCard({ item, isLoggedIn }) {
       cart[existingItemIndex] = {
         ...cart[existingItemIndex],
         ...newItem,
-        quantity:
-          (Number(cart[existingItemIndex].quantity) || 0) + 1,
+        quantity: (Number(cart[existingItemIndex].quantity) || 0) + 1,
       };
     } else {
       cart.push(newItem);
@@ -84,51 +84,52 @@ export default function CakeCard({ item, isLoggedIn }) {
   };
 
   return (
-    <div className="card">
-      <div className="card-body">
-        {item.destacado && (
-          <p className="en-destacados-etiqueta">Destacado</p>
+    <article className="product-card">
+      <div className="product-card__body">
+        {item.outstanding && (
+          <p className="product-card__featured-label">Destacado</p>
         )}
 
-        <h5 className="card-title">{item.name}</h5>
+        <h5 className="product-card__title">{item.name}</h5>
 
         <img
           src={item.image}
-          className="card-img-top"
+          className="product-card__image"
           alt={item.name}
         />
 
-        <p>{item.description}</p>
+        <p className="product-card__description">{item.description}</p>
 
         {item.ofer ? (
           <>
-            <p className={className}>
+            <p className={priceClassName}>
               <del>
-                Antes: <span className="precio">${item.price}</span>
+                Antes: <span className="product-card__price-value">${item.price}</span>
               </del>
             </p>
 
-            <p className={className}>
+            <p className={priceClassName}>
               Ahora:{" "}
-              <span className="precio">
+              <span className="product-card__price-value">
                 ${getFinalPrice(item)}
               </span>
             </p>
           </>
         ) : (
-          <p className={className}>
-            Precio: <span className="precio">${item.price}</span>
+          <p className={priceClassName}>
+            Precio:{" "}
+            <span className="product-card__price-value">${item.price}</span>
           </p>
         )}
       </div>
 
-      <div>
+      <div className="product-card__actions">
         {isLoggedIn ? (
           <Link
             to={`/editar-receta/${item._id}`}
-            className="edit-button"
+            className="product-card__edit-button"
           >
-            Editar ✏️
+            Editar
           </Link>
         ) : (
           <button
@@ -136,10 +137,10 @@ export default function CakeCard({ item, isLoggedIn }) {
             onClick={addToCart}
             type="button"
           >
-            Añadir al carrito 🛒
+            Añadir al carrito
           </button>
         )}
       </div>
-    </div>
+    </article>
   );
 }

@@ -1,43 +1,40 @@
-.bg-body-tertiary{
-    position:fixed;
-    top:0px;
-    width: 100%;
-    z-index: 1000;
+.site-navbar {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  z-index: 1000;
 }
 
-.header-container{
-    display:flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    width: 100%;;
-    
+.header-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
 }
 
-.img-logo{
-    max-width: 100px;
+.img-logo {
+  display: block;
+  width: 100px;
+  max-width: 100%;
+  height: auto;
 }
 
-.bg-body-tertiary a{
-    color: #333;
-    text-decoration: none;
-    transition: color 0.3s;
+.site-navbar a {
+  color: #333;
+  text-decoration: none;
+  transition: color 0.3s ease;
 }
 
-
-.bg-body-tertiary a:hover{
-    color: brown
-}
-.header-title{
-    font-family: 'Lobster','Borel', cursive;
-    text-align: center;
-    font-size: 1.2em;
-    text-shadow: 1px 1px 1px black;
-    color:red;
-    margin-right: 0.5em;
+.site-navbar a:hover {
+  color: brown;
 }
 
-.Navbar.bg-body-tertiary {
-  float: right;
+.header-title {
+  font-family: "Lobster", "Borel", cursive;
+  text-align: center;
+  font-size: 1.2em;
+  text-shadow: 1px 1px 1px black;
+  color: red;
+  margin-right: 0.5em;
 }
-

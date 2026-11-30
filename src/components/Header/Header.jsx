@@ -14,7 +14,7 @@ function Header({ onLogout, isLoggedIn, cakesInOfer = [] }) {
   };
 
   return (
-    <Navbar expand="lg" className="bg-body-tertiary">
+    <Navbar expand="lg" className="site-navbar bg-body-tertiary">
       <Container className="header-container">
         <Navbar.Brand className="header-title" as={Link} to="/">
           <img
@@ -55,10 +55,7 @@ function Header({ onLogout, isLoggedIn, cakesInOfer = [] }) {
             </Nav.Link>
 
             {isLoggedIn ? (
-              <NavDropdown
-                title="Mi emprendimiento"
-                id="basic-nav-dropdown"
-              >
+              <NavDropdown title="Mi emprendimiento" id="basic-nav-dropdown">
                 <NavDropdown.Item as={Link} to="/stock">
                   Mis ingredientes
                 </NavDropdown.Item>
