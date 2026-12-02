@@ -1,58 +1,230 @@
-.form-ingredientes-container{
-    max-width: 400px;
-    font-size: 1.2em;
-    padding:25px;
-    background-color: white;
-    border-radius: 10px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-    display:flex;
+
+.ingredient-page {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  padding: 35px 16px 50px;
+  box-sizing: border-box;
+}
+
+.ingredient-create-card {
+  width: 100%;
+  max-width: 720px;
+  padding: 32px;
+  box-sizing: border-box;
+  background: var(--bk-white, #fff);
+  border: 1px solid var(--bk-border, #e8ddd2);
+  border-radius: 18px;
+  box-shadow: var(--bk-shadow, 0 8px 24px rgba(73, 53, 45, 0.1));
+}
+
+.ingredient-form-header {
+  margin-bottom: 30px;
+  text-align: center;
+}
+
+.ingredient-form-logo {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 18px;
+}
+
+.ingredient-form-logo img {
+  width: 100px;
+  height: 100px;
+  object-fit: cover;
+  border: 4px solid var(--bk-cream, #faf4ea);
+  border-radius: 50%;
+}
+
+.ingredient-form-eyebrow {
+  color: var(--bk-red, #c90402);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.ingredient-form-title {
+  margin: 8px 0;
+  color: var(--bk-cacao, #49352d);
+  font-family: "Lobster", "Borel", cursive;
+  font-size: clamp(2.1rem, 6vw, 2.8rem);
+  font-weight: normal;
+  text-align: center;
+}
+
+.ingredient-form-header p {
+  max-width: 480px;
+  margin: 0 auto;
+  color: var(--bk-muted, #74665e);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.ingredient-create-form {
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+}
+
+.ingredient-form-section {
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--bk-border, #e8ddd2);
+}
+
+.ingredient-form-section:last-of-type {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.ingredient-form-section h2 {
+  margin: 0;
+  color: var(--bk-cacao, #49352d);
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.ingredient-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 17px;
+}
+
+.ingredient-form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  width: 100%;
+}
+
+.ingredient-form-field label {
+  color: var(--bk-cacao, #49352d);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.ingredient-form-field input,
+.ingredient-form-field select,
+.ingredient-form-field textarea {
+  width: 100%;
+  min-height: 46px;
+  padding: 11px 13px;
+  box-sizing: border-box;
+  color: var(--bk-cacao, #49352d);
+  background: #fffdfb;
+  border: 1px solid var(--bk-border, #e8ddd2);
+  border-radius: 8px;
+  outline: none;
+  font: inherit;
+  font-size: 0.93rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.ingredient-form-field textarea {
+  min-height: 95px;
+  resize: vertical;
+}
+
+.ingredient-form-field input:focus,
+.ingredient-form-field select:focus,
+.ingredient-form-field textarea:focus {
+  border-color: var(--bk-red, #c90402);
+  box-shadow: 0 0 0 3px rgba(201, 4, 2, 0.1);
+}
+
+.ingredient-form-field input::placeholder,
+.ingredient-form-field textarea::placeholder {
+  color: #a99b91;
+}
+
+.ingredient-form-hint {
+  margin: -5px 0 0;
+  color: var(--bk-muted, #74665e);
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+
+.ingredient-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 2px;
+}
+
+.ingredient-submit-button,
+.ingredient-cancel-button {
+  min-height: 46px;
+  padding: 11px 20px;
+  border: none;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.ingredient-submit-button {
+  color: white;
+  background: var(--bk-red, #c90402);
+}
+
+.ingredient-submit-button:hover:not(:disabled) {
+  background: var(--bk-red-dark, #a80302);
+  transform: translateY(-1px);
+}
+
+.ingredient-cancel-button {
+  color: var(--bk-cacao, #49352d);
+  background: var(--bk-cream, #faf4ea);
+  border: 1px solid var(--bk-border, #e8ddd2);
+}
+
+.ingredient-cancel-button:hover:not(:disabled) {
+  background: var(--bk-beige, #eadccb);
+}
+
+.ingredient-submit-button:disabled,
+.ingredient-cancel-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+@media (max-width: 600px) {
+  .ingredient-page {
+    padding: 22px 12px 35px;
+  }
+
+  .ingredient-create-card {
+    padding: 25px 19px;
+    border-radius: 14px;
+  }
+
+  .ingredient-form-grid {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .ingredient-form-actions {
     flex-direction: column;
-    align-items: center;
-    justify-content: center;
+  }
+
+  .ingredient-submit-button,
+  .ingredient-cancel-button {
+    width: 100%;
+  }
 }
 
-.form-ingredientes-title {
-    font-family: 'Lobster','Borel', cursive;
-    font-size: 3em;
-    margin-bottom: 10px;
-    color: #de4f33;
-    text-shadow: 2px 2px 2px black;
-    text-align: center;
+@media (prefers-reduced-motion: reduce) {
+  .ingredient-form-field input,
+  .ingredient-form-field select,
+  .ingredient-form-field textarea,
+  .ingredient-submit-button,
+  .ingredient-cancel-button {
+    transition: none;
   }
-
-.form-ingredientes{
-    margin:20px;
-    display:flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
 }
-
-.form-ingredientes-button{
-    background-color: #de4f33; /* Color de botones similar a rgb(208, 147, 106) */
-    color: #FFF;
-    border: none;
-    border-radius: 5px;
-    padding:10px;
-    cursor: pointer;
-    transition: background-color 0.3s ease;
-    margin-top:25px;
-        
-}
-
-.form-ingredientes-button:hover {
-    background-color: #eea78f; /* Cambio de color al pasar el mouse similar a rgb(177, 118, 84) */
-  }
-  
-
-  .form-logo {
-    height: 150px;
-    align-items: center;
-  }
-
-  .form-logo img{
-    height: 100%;
-    border-radius: 50%;
-   
-  }
- 

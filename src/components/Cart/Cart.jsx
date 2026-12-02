@@ -105,8 +105,10 @@ const Cart = ({ cakes = [], cakesLoading = false }) => {
       title: '<p class="toast-title">¿Desea vaciar el carrito?</p>',
       icon: "question",
       showCancelButton: true,
-      confirmButtonText: "Sí",
-      cancelButtonText: "No",
+      confirmButtonText: "Sí, vaciar",
+      cancelButtonText: "Cancelar",
+      confirmButtonColor: "#c90402",
+      cancelButtonColor: "#74665e",
     }).then((result) => {
       if (result.isConfirmed) {
         localStorage.removeItem("cart");
@@ -137,69 +139,90 @@ const Cart = ({ cakes = [], cakesLoading = false }) => {
   };
 
   return (
-    <div className="cart-container">
-      <h2 className="cart-title">Carrito de Compras 🛒</h2>
-
-      {cart.length === 0 ? (
-        <>
-          <p className="text-center">El carrito está vacío.</p>
-
-          <Link
-            to="/productos"
-            className="add-products-empty-cart"
-          >
-            Agregar productos al carrito
-          </Link>
-        </>
-      ) : (
-        <>
-          <table className="price-list-table">
-            <thead>
-              <tr>
-                <th>Nombre</th>
-                <th>Precio</th>
-                <th>Cantidad</th>
-              </tr>
-            </thead>
-
-            <tbody>
-              {cart.map((cake) => (
-                <CartCard
-                  key={cake._id}
-                  cake={cake}
-                  updateCartQuantity={updateCartQuantity}
-                  formatPrice={formatPrice}
-                />
-              ))}
-            </tbody>
-          </table>
-
-          <p className="cart-total">
-            Total: {formatPrice(calculateTotal())}
+    <main className="cart-page">
+      <section className="cart-container">
+        <header className="cart-header">
+          <span className="cart-eyebrow">Tu selección</span>
+          <h1 className="cart-title">Mi carrito</h1>
+          <p className="cart-description">
+            Revisá tus productos y prepará tu pedido.
           </p>
+        </header>
 
-          <div className="cart-buttons-container">
-            <Link to="/productos" className="add-products-button">
-              Agregar productos ➕
+        {cart.length === 0 ? (
+          <div className="cart-empty">
+            <div className="cart-empty-icon" aria-hidden="true">
+              <span>🛒</span>
+            </div>
+
+            <h2>Tu carrito está vacío</h2>
+            <p>
+              Todavía no agregaste productos. Explorá nuestro catálogo y
+              encontrá algo rico para disfrutar.
+            </p>
+
+            <Link to="/productos" className="add-products-empty-cart">
+              Ver productos
             </Link>
-
-            <button
-              onClick={clearCart}
-              className="clear-cart-button"
-            >
-              Vaciar carrito ✖️
-            </button>
-
-            <button
-              onClick={createWhatsAppMessage}
-              className="order-button"
-            >
-              Realizar pedido ✔️
-            </button>
           </div>
-        </>
-      )}
-    </div>
+        ) : (
+          <>
+            <div className="cart-table-wrapper">
+              <table className="cart-table">
+                <thead>
+                  <tr>
+                    <th>Producto</th>
+                    <th>Precio unitario</th>
+                    <th>Cantidad</th>
+                    <th>Subtotal</th>
+                  </tr>
+                </thead>
+
+                <tbody>
+                  {cart.map((cake) => (
+                    <CartCard
+                      key={cake._id}
+                      cake={cake}
+                      updateCartQuantity={updateCartQuantity}
+                      formatPrice={formatPrice}
+                    />
+                  ))}
+                </tbody>
+              </table>
+            </div>
+
+            <div className="cart-summary">
+              <span>Total del pedido</span>
+              <strong>{formatPrice(calculateTotal())}</strong>
+            </div>
+
+            <div className="cart-buttons-container">
+              <Link to="/productos" className="add-products-button">
+                Seguir comprando
+              </Link>
+
+              <div className="cart-primary-actions">
+                <button
+                  type="button"
+                  onClick={clearCart}
+                  className="clear-cart-button"
+                >
+                  Vaciar carrito
+                </button>
+
+                <button
+                  type="button"
+                  onClick={createWhatsAppMessage}
+                  className="order-button"
+                >
+                  Realizar pedido por WhatsApp
+                </button>
+              </div>
+            </div>
+          </>
+        )}
+      </section>
+    </main>
   );
 };
 

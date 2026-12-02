@@ -3,12 +3,12 @@ import React from "react";
 import "./cartcard.css";
 import Swal from "sweetalert2";
 
-const CartCard = ({
-  cake,
-  updateCartQuantity,
-  formatPrice,
-}) => {
+const CartCard = ({ cake, updateCartQuantity, formatPrice }) => {
   const quantity = Number(cake.quantity) || 1;
+  const subtotal = Number(cake.price) * quantity;
+  const hasDiscount =
+    cake.ofer === true &&
+    Number(cake.basePrice) > Number(cake.price);
 
   const handleIncrease = () => {
     updateCartQuantity(cake._id, quantity + 1);
@@ -24,9 +24,10 @@ const CartCard = ({
       title: `<p class="toast-title">¿Desea eliminar "${cake.name}" del carrito?</p>`,
       icon: "question",
       showCancelButton: true,
-      confirmButtonText: "Sí",
-      cancelButtonText: "No",
-      color: "red",
+      confirmButtonText: "Sí, eliminar",
+      cancelButtonText: "Cancelar",
+      confirmButtonColor: "#c90402",
+      cancelButtonColor: "#74665e",
     }).then((result) => {
       if (result.isConfirmed) {
         updateCartQuantity(cake._id, 0);
@@ -35,35 +36,55 @@ const CartCard = ({
   };
 
   return (
-    <tr className="tabla-row">
-      <td className="name-column">
-        <span>{cake.name}</span>
+    <tr className="cart-table-row">
+      <td className="cart-product-cell">
+        {cake.image && (
+          <img
+            src={cake.image}
+            alt={cake.name}
+            className="cart-product-image"
+          />
+        )}
+
+        <div className="cart-product-info">
+          <strong>{cake.name}</strong>
+          {hasDiscount && <span className="cart-offer-label">En oferta</span>}
+        </div>
       </td>
 
-      <td className="price-column">
+      <td className="cart-price-cell">
         <span>{formatPrice(cake.price)}</span>
+        {hasDiscount && (
+          <del>{formatPrice(cake.basePrice)}</del>
+        )}
       </td>
 
-      <td className="quantity-column">
-        <button
-          className="quantity-button"
-          onClick={handleDecrease}
-          type="button"
-        >
-          -
-        </button>
+      <td className="cart-quantity-cell">
+        <div className="cart-quantity-control">
+          <button
+            className="quantity-button"
+            onClick={handleDecrease}
+            type="button"
+            aria-label={`Disminuir cantidad de ${cake.name}`}
+          >
+            −
+          </button>
 
-        <span className="cart-item-quantity">
-          {quantity}
-        </span>
+          <span className="cart-item-quantity">{quantity}</span>
 
-        <button
-          className="quantity-button"
-          onClick={handleIncrease}
-          type="button"
-        >
-          +
-        </button>
+          <button
+            className="quantity-button"
+            onClick={handleIncrease}
+            type="button"
+            aria-label={`Aumentar cantidad de ${cake.name}`}
+          >
+            +
+          </button>
+        </div>
+      </td>
+
+      <td className="cart-subtotal-cell">
+        <strong>{formatPrice(subtotal)}</strong>
       </td>
     </tr>
   );

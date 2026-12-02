@@ -1,16 +1,106 @@
-.quantity-button{
-    background-color: rgb(233, 50, 50);
-    padding-left: 10px;
-    padding-right: 10px;
-    border-radius: 15px;
-    margin: 5px;
-    
+
+.cart-product-cell {
+  min-width: 230px;
 }
 
-.cart-item-quantity{
-    font-weight: 800;
+.cart-product-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
 }
 
-.quantity-button:hover{
-    background-color: #e67b61;
+.cart-product-info strong {
+  color: var(--bk-cacao, #49352d);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.cart-product-image {
+  width: 58px;
+  height: 58px;
+  margin-right: 12px;
+  object-fit: cover;
+  border-radius: 9px;
+  background: var(--bk-cream, #faf4ea);
+  vertical-align: middle;
+}
+
+.cart-offer-label {
+  display: inline-block;
+  padding: 3px 8px;
+  color: var(--bk-red, #c90402);
+  background: #fff0ed;
+  border-radius: 20px;
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.cart-price-cell {
+  color: var(--bk-cacao, #49352d);
+  font-size: 0.95rem;
+  white-space: nowrap;
+}
+
+.cart-price-cell del {
+  display: block;
+  margin-top: 4px;
+  color: #a49a94;
+  font-size: 0.8rem;
+}
+
+.cart-quantity-cell {
+  white-space: nowrap;
+}
+
+.cart-quantity-control {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  padding: 4px;
+  background: var(--bk-cream, #faf4ea);
+  border: 1px solid var(--bk-border, #e8ddd2);
+  border-radius: 30px;
+}
+
+.quantity-button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  color: #fff;
+  background: var(--bk-red, #c90402);
+  border: none;
+  border-radius: 50%;
+  font-size: 1.15rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.quantity-button:hover {
+  background: var(--bk-red-dark, #a80302);
+}
+
+.quantity-button:focus-visible {
+  outline: 3px solid rgba(201, 4, 2, 0.25);
+  outline-offset: 2px;
+}
+
+.cart-item-quantity {
+  min-width: 18px;
+  color: var(--bk-cacao, #49352d);
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.cart-subtotal-cell {
+  color: var(--bk-cacao, #49352d);
+  font-size: 0.95rem;
+  font-weight: 700;
+  white-space: nowrap;
 }
