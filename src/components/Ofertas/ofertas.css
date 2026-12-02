@@ -1,20 +1,116 @@
 
-
-.ofertas-title{
-    text-align: center;
-    font-family: 'Lobster', cursive;
-    color:white;
-    font-size: 3em;
+.ofertas-container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 12px 0 40px;
+  color: var(--bk-cacao, #49352d);
 }
 
-.ofertas-list-container{
-  
- /* CakeList.css */
+.ofertas-header {
+  margin-bottom: 36px;
+  text-align: center;
+}
 
- display: flex; /* Utiliza un contenedor flexible para centrar las tarjetas */
- justify-content: center; /* Centra horizontalmente las tarjetas */
- flex-wrap: wrap; /* Permite que las tarjetas se envuelvan si no caben en una línea */
- gap: 10px; /* Espacio entre las tarjetas */
- transition: opacity 0.5s ease-in-out;
+.ofertas-eyebrow {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--bk-red, #c90402);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
 
+.ofertas-title {
+  margin: 0 0 10px;
+  color: var(--bk-cacao, #49352d);
+  font-family: "Lobster", "Borel", cursive;
+  font-size: clamp(2.2rem, 5vw, 3.4rem);
+  line-height: 1.15;
+}
+
+.ofertas-description {
+  max-width: 600px;
+  margin: 0 auto;
+  color: var(--bk-muted, #74665e);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.ofertas-list-container {
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  flex-wrap: wrap;
+  gap: 20px;
+  width: 100%;
+}
+
+.ofertas-status {
+  padding: 35px 0;
+  color: var(--bk-muted, #74665e);
+  text-align: center;
+}
+
+.ofertas-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 55px 20px;
+  text-align: center;
+  background: var(--bk-white, #fff);
+  border: 1px solid var(--bk-border, #e8ddd2);
+  border-radius: 18px;
+}
+
+.ofertas-empty-icon {
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  margin-bottom: 16px;
+  color: var(--bk-red, #c90402);
+  background: #f9e9e5;
+  border-radius: 50%;
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.ofertas-empty h2 {
+  margin: 0 0 8px;
+  color: var(--bk-cacao, #49352d);
+  font-family: "Lobster", "Borel", cursive;
+  font-size: 1.8rem;
+  text-shadow: none;
+}
+
+.ofertas-empty p {
+  max-width: 400px;
+  margin: 0;
+  color: var(--bk-muted, #74665e);
+  line-height: 1.6;
+}
+
+@media (max-width: 600px) {
+  .ofertas-container {
+    padding-top: 4px;
+  }
+
+  .ofertas-header {
+    margin-bottom: 28px;
+  }
+
+  .ofertas-description {
+    max-width: 340px;
+    font-size: 0.92rem;
+  }
+
+  .ofertas-list-container {
+    gap: 14px;
+  }
+
+  .ofertas-empty {
+    padding: 40px 16px;
+  }
 }

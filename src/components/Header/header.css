@@ -38,3 +38,38 @@
   color: red;
   margin-right: 0.5em;
 }
+
+/* Ajustes para dispositivos en orientación horizontal */
+@media (orientation: landscape) and (max-height: 500px) {
+  .bg-body-tertiary {
+    min-height: 0;
+    padding-top: 2px;
+    padding-bottom: 2px;
+  }
+
+  .header-container {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .img-logo {
+    max-width: 65px;
+    max-height: 45px;
+    object-fit: contain;
+  }
+
+  .header-title {
+    margin-right: 0;
+    font-size: 1rem;
+  }
+
+  .bg-body-tertiary .navbar-nav {
+    align-items: center;
+  }
+
+  .bg-body-tertiary .nav-link {
+    padding: 5px 8px;
+    font-size: 0.85rem;
+  }
+}

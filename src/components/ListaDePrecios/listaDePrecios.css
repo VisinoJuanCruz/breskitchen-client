@@ -1,113 +1,497 @@
 
 .price-list-container {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    background-color: #f5f5f5;
-    padding: 20px;
-    border-radius: 10px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-    margin: 20px;
-    border: 1px solid black;
-
-  }
-  
-  .price-list-title {
-    font-size: 3em;
-    margin-bottom: 10px;
-    color: #de4f33;
-  }
-  
-  .price-list-table {
-    width: 100%;
-    border-collapse: collapse;
-    margin-top: 20px;
-    font-family: Arial, sans-serif;
-  }
-  
-  .price-list-table th {
-    background-color: #f2f2f2;
-    color: #333;
-    text-align: left;
-    padding: 10px;
-    border-bottom: 2px solid #333;
-  }
-  
-  .price-list-table td {
-    padding: 10px;
-    border-bottom: 1px solid #ccc;
-  }
-  
-  /* Estilos para las filas */
-  .price-list-row {
-    transition: background-color 0.3s;
-  }
-  
-  .price-list-row:hover {
-    background-color: #e0e0e0;
-  }
-  
-  /* Estilos para el pie de la tabla */
-  .price-list-total {
-    font-weight: bold;
-    text-align: right;
-    padding-top: 10px;
-  }
-  
-  /* Estilos para la "torta" alrededor de la lista */
-  .torta-wrapper {
-    background-color: #fff;
-    border-radius: 50%;
-    padding: 20px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-    display: inline-block;
-  }
-
-  .pencil {
-    font-size: 24px; 
-    transform-origin: center; 
-  }
-  .pencil {
-    transform: rotate(45deg); 
-  }
-
-.tabla-row {
-  transition: background-color 0.3s ease, color 0.3s ease; 
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px;
+  color: var(--bk-cacao, #49352d);
+  background: var(--bk-white, #fff);
+  border: 1px solid var(--bk-border, #e8ddd2);
+  border-radius: 18px;
+  box-shadow: var(--bk-shadow, 0 8px 24px rgba(73, 53, 45, 0.1));
+  box-sizing: border-box;
 }
 
-
-.tabla-row:hover {
-  background-color:#de4f33;
-  color: white; 
+.price-list-header {
+  margin-bottom: 28px;
+  text-align: center;
 }
 
+.price-list-eyebrow {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--bk-red, #c90402);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.price-list-title {
+  margin: 0 0 10px;
+  color: var(--bk-cacao, #49352d);
+  font-family: "Lobster", "Borel", cursive;
+  font-size: clamp(2.2rem, 5vw, 3.4rem);
+  line-height: 1.15;
+}
+
+.price-list-description {
+  max-width: 620px;
+  margin: 0 auto;
+  color: var(--bk-muted, #74665e);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.price-list-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: min(100%, 560px);
+  min-height: 50px;
+  margin: 0 auto 28px;
+  padding: 0 15px;
+  background: #faf7f3;
+  border: 1px solid var(--bk-border, #e8ddd2);
+  border-radius: 12px;
+  box-sizing: border-box;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.price-list-search:focus-within {
+  border-color: var(--bk-red, #c90402);
+  box-shadow: 0 0 0 3px rgba(201, 4, 2, 0.08);
+}
+
+.price-list-search-icon {
+  color: var(--bk-muted, #74665e);
+  font-size: 1.8rem;
+  line-height: 1;
+}
+
+.price-list-search input {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  padding: 13px 0;
+  color: var(--bk-cacao, #49352d);
+  background: transparent;
+  border: none;
+  outline: none;
+  font: inherit;
+  font-size: 0.95rem;
+}
+
+.price-list-search input::placeholder {
+  color: #a69a91;
+}
+
+.price-list-search-clear {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  color: var(--bk-muted, #74665e);
+  background: transparent;
+  border: none;
+  border-radius: 50%;
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+.price-list-search-clear:hover {
+  color: var(--bk-red, #c90402);
+  background: #f8eeea;
+}
+
+.price-list-admin-note {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 0 auto 14px;
+  padding: 11px 15px;
+  color: #725b35;
+  background: #fbf5e9;
+  border: 1px solid #eee0c4;
+  border-radius: 9px;
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+.price-list-admin-note span {
+  font-weight: 700;
+}
+
+/* Referencia visual de rentabilidad */
+
+.price-list-profitability-legend {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  margin: 0 auto 20px;
+  padding: 12px 16px;
+  background: #faf7f3;
+  border: 1px solid var(--bk-border, #e8ddd2);
+  border-radius: 10px;
+  font-size: 0.8rem;
+}
+
+.legend-title {
+  font-weight: 700;
+}
+
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--bk-muted, #74665e);
+}
+
+.legend-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.is-profitable-dot {
+  background: #28784b;
+}
+
+.is-warning-dot {
+  background: #c58a16;
+}
+
+.is-critical-dot {
+  background: #bd3029;
+}
+
+/* Tabla */
 
 .price-list-table-wrapper {
   width: 100%;
   overflow-x: auto;
+  border: 1px solid var(--bk-border, #e8ddd2);
+  border-radius: 12px;
+  -webkit-overflow-scrolling: touch;
 }
 
-.price-list-table th[onclick] {
+.price-list-table {
+  width: 100%;
+  min-width: 440px;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 0.95rem;
+  text-align: left;
+}
+
+.price-list-table:has(.price-list-percentage) {
+  min-width: 900px;
+}
+
+.price-list-table th {
+  padding: 15px 16px;
+  color: #fff;
+  background: var(--bk-cacao, #49352d);
+  font-size: 0.82rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.price-list-table th:first-child {
+  border-top-left-radius: 11px;
+}
+
+.price-list-table th:last-child {
+  border-top-right-radius: 11px;
+}
+
+.price-sort-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0;
+  color: inherit;
+  background: transparent;
+  border: none;
+  font: inherit;
+  font-weight: inherit;
   cursor: pointer;
-  user-select: none;
+}
+
+.price-sort-button:hover {
+  color: #f4c6b9;
+}
+
+.price-sort-indicator {
+  color: #e8b6a8;
+  font-size: 0.9rem;
+}
+
+.price-list-table td {
+  padding: 15px 16px;
+  border-bottom: 1px solid var(--bk-border, #e8ddd2);
+  vertical-align: middle;
+}
+
+.price-list-row {
+  background: #fff;
+  transition: background-color 0.2s ease;
+}
+
+.price-list-row:nth-child(even) {
+  background: #faf7f3;
+}
+
+.price-list-row:hover {
+  background: #f8eee9;
+}
+
+.price-list-row:last-child td {
+  border-bottom: none;
+}
+
+.price-list-name {
+  min-width: 160px;
+  font-weight: 600;
+}
+
+.price-list-sale-price {
+  min-width: 130px;
+  color: var(--bk-red, #c90402);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.price-list-cost,
+.price-list-profit,
+.price-list-markup,
+.price-list-percentage {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.price-list-cost {
+  color: var(--bk-muted, #74665e);
+}
+
+.price-list-profit.is-positive {
+  color: #28784b;
+  font-weight: 600;
+}
+
+.price-list-profit.is-negative {
+  color: #bd3029;
+  font-weight: 600;
+}
+
+.price-list-markup {
+  color: var(--bk-muted, #74665e);
+  font-weight: 600;
+}
+
+/* Indicadores de margen */
+
+.profitability-indicator {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 76px;
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.profitability-indicator.is-profitable {
+  color: #21643e;
+  background: #e5f3e9;
+}
+
+.profitability-indicator.is-warning {
+  color: #875d0c;
+  background: #fbf0d5;
+}
+
+.profitability-indicator.is-critical {
+  color: #a32924;
+  background: #fbe7e5;
+}
+
+.profitability-indicator.is-unavailable {
+  color: #74665e;
+  background: #eee9e4;
+}
+
+/* Acciones */
+
+.price-list-edit-recipe {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  margin-left: 9px;
+  color: var(--bk-red, #c90402);
+  background: #f9e9e5;
+  border-radius: 7px;
+  font-size: 0.85rem;
+  text-decoration: none;
+  transition: color 0.2s ease, background 0.2s ease;
+}
+
+.price-list-edit-recipe:hover {
+  color: #fff;
+  background: var(--bk-red, #c90402);
 }
 
 .editable-price {
+  padding: 5px 7px;
+  color: inherit;
+  background: transparent;
+  border: 1px dashed transparent;
+  border-radius: 6px;
+  font: inherit;
+  font-weight: inherit;
   cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.editable-price:hover {
+  background: #f9e9e5;
+  border-color: #e9b8ad;
+}
+
+.editable-price span {
+  margin-left: 4px;
+  font-size: 0.8rem;
+  opacity: 0.65;
 }
 
 .price-edit-container {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 5px;
+  gap: 6px;
+  min-width: 210px;
 }
 
 .price-edit-container input {
   width: 100px;
   min-width: 0;
+  padding: 7px 8px;
+  color: var(--bk-cacao, #49352d);
+  background: #fff;
+  border: 1px solid var(--bk-border, #e8ddd2);
+  border-radius: 6px;
+  font: inherit;
 }
 
 .price-edit-container button {
+  padding: 7px 9px;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.8rem;
   cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.price-edit-container button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.price-save-button {
+  color: #fff;
+  background: var(--bk-red, #c90402);
+}
+
+.price-save-button:hover:not(:disabled) {
+  background: var(--bk-red-dark, #a80302);
+}
+
+.price-cancel-button {
+  color: var(--bk-cacao, #49352d);
+  background: #eee8e2;
+}
+
+.price-cancel-button:hover:not(:disabled) {
+  background: #e1d7ce;
+}
+
+/* Estados */
+
+.price-list-empty {
+  padding: 35px 15px !important;
+  color: var(--bk-muted, #74665e);
+  text-align: center;
+}
+
+.price-list-status {
+  padding: 30px 0;
+  color: var(--bk-muted, #74665e);
+  text-align: center;
+}
+
+.price-list-footer {
+  margin: 16px 0 0;
+  color: var(--bk-muted, #74665e);
+  font-size: 0.78rem;
+  text-align: right;
+}
+
+/* Responsive */
+
+@media (max-width: 600px) {
+  .price-list-container {
+    padding: 18px 12px;
+    border-radius: 14px;
+  }
+
+  .price-list-header {
+    margin-bottom: 22px;
+  }
+
+  .price-list-description {
+    font-size: 0.88rem;
+  }
+
+  .price-list-search {
+    min-height: 46px;
+    margin-bottom: 20px;
+    padding: 0 11px;
+  }
+
+  .price-list-search input {
+    font-size: 0.88rem;
+  }
+
+  .price-list-admin-note {
+    align-items: flex-start;
+    font-size: 0.78rem;
+  }
+
+  .price-list-profitability-legend {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 9px;
+    font-size: 0.76rem;
+  }
+
+  .price-list-table {
+    font-size: 0.85rem;
+  }
+
+  .price-list-table th,
+  .price-list-table td {
+    padding: 12px 11px;
+  }
+
+  .price-list-footer {
+    font-size: 0.72rem;
+  }
 }

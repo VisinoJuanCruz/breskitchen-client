@@ -12,30 +12,32 @@ const Productos = ({
 
   const normalizedSearch = searchTerm.trim().toLowerCase();
 
-  const filteredCakes = useMemo(() => {
-    return cakes.filter((cake) => {
+  const groupedCakes = useMemo(() => {
+    const groups = new Map();
+
+    cakes.forEach((cake) => {
+      const category = cake.category?.trim() || "sin categoria";
+
       const searchableText = [
         cake.name,
         cake.description,
-        cake.category,
+        category,
       ]
         .filter(Boolean)
         .join(" ")
         .toLowerCase();
 
-      return searchableText.includes(normalizedSearch);
-    });
-  }, [cakes, normalizedSearch]);
+      if (!searchableText.includes(normalizedSearch)) return;
 
-  const uniqueCategories = useMemo(() => {
-    return [
-      ...new Set(
-        filteredCakes.map(
-          (cake) => cake.category?.trim() || "sin categoria"
-        )
-      ),
-    ].reverse();
-  }, [filteredCakes]);
+      if (!groups.has(category)) {
+        groups.set(category, []);
+      }
+
+      groups.get(category).push(cake);
+    });
+
+    return Array.from(groups.entries()).reverse();
+  }, [cakes, normalizedSearch]);
 
   const getCategoryTitle = (category) => {
     const title =
@@ -48,42 +50,88 @@ const Productos = ({
 
   if (loading) {
     return (
-      <div className="productos-container">
-        <h2 className="productos-title">Nuestros Productos</h2>
-        <p className="text-center">Cargando productos...</p>
-      </div>
+      <main className="productos-container">
+        <h1 className="productos-title">Nuestros productos</h1>
+        <p className="productos-status">Cargando productos...</p>
+      </main>
     );
   }
 
   return (
-    <div className="productos-container">
-      <h2 className="productos-title">Nuestros Productos</h2>
+    <main className="productos-container">
+      <header className="productos-header">
+        <span className="productos-eyebrow">Breskitchen</span>
 
-      <div className="search-input">
+        <h1 className="productos-title">Nuestros productos</h1>
+
+        <p className="productos-description">
+          Descubrí nuestras preparaciones y encontrá algo rico para disfrutar.
+        </p>
+      </header>
+
+      <div className="productos-search">
+        <span className="productos-search-icon" aria-hidden="true">
+          ⌕
+        </span>
+
         <input
-          type="text"
-          placeholder="Buscar productos... 🔎"
+          type="search"
+          placeholder="Buscar por producto o categoría..."
           value={searchTerm}
           onChange={(event) => setSearchTerm(event.target.value)}
+          aria-label="Buscar productos"
         />
+
+        {searchTerm && (
+          <button
+            type="button"
+            className="productos-search-clear"
+            onClick={() => setSearchTerm("")}
+            aria-label="Limpiar búsqueda"
+          >
+            ×
+          </button>
+        )}
       </div>
 
-      {filteredCakes.length === 0 ? (
-        <h2 className="no-products-message">
-          No se encontraron productos
-        </h2>
-      ) : (
-        uniqueCategories.map((category) => {
-          const categoryCakes = filteredCakes.filter(
-            (cake) =>
-              (cake.category?.trim() || "sin categoria") === category
-          );
+      {groupedCakes.length === 0 ? (
+        <div className="productos-empty">
+          <span className="productos-empty-icon" aria-hidden="true">
+            ♡
+          </span>
 
-          return (
-            <section key={category}>
-              <h2 className="category-title">
-                {getCategoryTitle(category)}
-              </h2>
+          <h2>No encontramos productos</h2>
+
+          <p>
+            Probá con otro nombre o categoría.
+          </p>
+
+          {searchTerm && (
+            <button
+              type="button"
+              onClick={() => setSearchTerm("")}
+            >
+              Ver todos los productos
+            </button>
+          )}
+        </div>
+      ) : (
+        <div className="productos-categories">
+          {groupedCakes.map(([category, categoryCakes]) => (
+            <section
+              className="productos-category"
+              key={category}
+            >
+              <div className="productos-category-heading">
+                <h2 className="category-title">
+                  {getCategoryTitle(category)}
+                </h2>
+
+                <span className="productos-category-count">
+                  {categoryCakes.length}{" "}
+                  {categoryCakes.length === 1 ? "producto" : "productos"}
+                </span>
+              </div>
 
               <div className="productos-list-container">
                 {categoryCakes.map((item) => (
@@ -95,10 +143,10 @@ const Productos = ({
                 ))}
               </div>
             </section>
-          );
-        })
+          ))}
+        </div>
       )}
-    </div>
+    </main>
   );
 };
 

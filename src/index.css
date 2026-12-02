@@ -14,6 +14,23 @@
   -webkit-text-size-adjust: 100%;
 }
 
+:root {
+  --brand-primary: #c90402;
+  --brand-dark: #8f1715;
+  --brand-background: #faf4ea;
+  --brand-surface: #ffffff;
+  --brand-secondary: #eadccb;
+  --brand-text: #49352d;
+
+  --radius-card: 14px;
+  --shadow-card: 0 4px 14px rgba(73, 53, 45, 0.10);
+}
+
+body {
+  background-color: var(--brand-background);
+  color: var(--brand-text);
+}
+
 a {
   font-weight: 500;
   color: #646cff;

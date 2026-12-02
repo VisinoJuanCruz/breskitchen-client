@@ -8,72 +8,82 @@ export default function Publicity({
   cakes = [],
   loading = true,
 }) {
-  // Aseguramos que trabajamos con un array.
   const products = Array.isArray(cakes) ? cakes : [];
 
-  // Productos en oferta.
   const oferCakes = products.filter((cake) => cake.ofer === true);
 
-  // Productos destacados.
   const outstandingCakes = products.filter(
     (cake) => cake.outstanding === true
   );
 
-  // Productos del carrusel.
   const carouselCakes = products.filter(
     (cake) => cake.carousel === true
   );
 
   return (
-    <div className="publicity-container">
-      <h1 className="publicity-title">Breskitchen</h1>
+    <main className="publicity-container">
+      <section className="publicity-intro" aria-labelledby="publicity-title">
+        <p className="publicity-eyebrow">Pastelería artesanal</p>
+        <h1 id="publicity-title" className="publicity-title">
+          Hecho con dedicación, pensado para disfrutar.
+        </h1>
+        <p className="publicity-description">
+          Descubrí nuestras preparaciones y elegí algo rico para compartir.
+        </p>
+      </section>
 
-      <div className="carousel-container container-fluid">
+      <section
+        className="carousel-container"
+        aria-label="Productos destacados"
+      >
         {loading ? (
-          <Spinner animation="border" role="status">
-            <span className="visually-hidden">Loading...</span>
-          </Spinner>
+          <div className="publicity-loading" role="status">
+            <Spinner animation="border" />
+            <span className="visually-hidden">Cargando productos...</span>
+          </div>
         ) : (
           <CarouselProducts TORTAS={carouselCakes} />
         )}
-      </div>
+      </section>
 
-      <div className="resumen-productos-container container-fluid">
-        <h2 className="publicity-subtitle">
-          Productos recomendados
-        </h2>
+      <section className="resumen-productos-container">
+        <h2 className="publicity-subtitle">Nuestros productos</h2>
+        <p className="publicity-section-description">
+          Conocé algunas de nuestras preparaciones.
+        </p>
 
         {loading ? (
-          <Spinner animation="border" role="status">
-            <span className="visually-hidden">Loading...</span>
-          </Spinner>
+          <div className="publicity-loading" role="status">
+            <Spinner animation="border" />
+            <span className="visually-hidden">Cargando productos...</span>
+          </div>
         ) : (
           <CakeList cakes={products} isLoggedIn={isLoggedIn} />
         )}
-      </div>
+      </section>
 
       {!loading && oferCakes.length > 0 && (
-        <div className="resumen-productos-container container-fluid">
-          <h2 className="publicity-subtitle">
-            Ofertas de la semana
-          </h2>
-
+        <section className="resumen-productos-container">
+          <h2 className="publicity-subtitle">Ofertas</h2>
+          <p className="publicity-section-description">
+            Aprovechá estas opciones especiales.
+          </p>
           <CakeList cakes={oferCakes} isLoggedIn={isLoggedIn} />
-        </div>
+        </section>
       )}
 
       {!loading && outstandingCakes.length > 0 && (
-        <div className="resumen-productos-container container-fluid">
-          <h2 className="publicity-subtitle">
-            Productos destacados
-          </h2>
-
+        <section className="resumen-productos-container">
+          <h2 className="publicity-subtitle">Productos destacados</h2>
+          <p className="publicity-section-description">
+            Algunas de las preparaciones que queremos recomendarte.
+          </p>
           <CakeList
             cakes={outstandingCakes}
             isLoggedIn={isLoggedIn}
           />
-        </div>
+        </section>
       )}
-    </div>
+    </main>
   );
 }
