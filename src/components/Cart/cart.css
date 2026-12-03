@@ -38,7 +38,6 @@
   color: var(--bk-cacao, #49352d);
   font-family: "Lobster", "Borel", cursive;
   font-size: clamp(2.2rem, 5vw, 3.2rem);
-  text-shadow: none;
 }
 
 .cart-description {
@@ -47,7 +46,7 @@
   font-size: 0.95rem;
 }
 
-/* Carrito vacío */
+/* CARRITO VACÍO */
 
 .cart-empty {
   display: flex;
@@ -88,18 +87,17 @@
   line-height: 1.7;
 }
 
-/* Tabla */
+/* TABLA */
 
 .cart-table-wrapper {
   width: 100%;
-  overflow-x: auto;
   border: 1px solid var(--bk-border, #e8ddd2);
   border-radius: 12px;
+  overflow: hidden;
 }
 
 .cart-table {
   width: 100%;
-  min-width: 680px;
   border-collapse: collapse;
   background: #fff;
 }
@@ -131,7 +129,7 @@
   background: #fdfaf6;
 }
 
-/* Resumen */
+/* RESUMEN */
 
 .cart-summary {
   display: flex;
@@ -151,12 +149,12 @@
 }
 
 .cart-summary strong {
-  color: var(--bk-red, #c90402);
+  color: var(--bk-cacao, #49352d);
   font-size: 1.7rem;
   white-space: nowrap;
 }
 
-/* Botones */
+/* BOTONES */
 
 .cart-buttons-container {
   display: flex;
@@ -190,11 +188,8 @@
   text-align: center;
   text-decoration: none;
   cursor: pointer;
-  transition:
-    background-color 0.2s ease,
-    color 0.2s ease,
-    border-color 0.2s ease,
-    transform 0.2s ease;
+  transition: background-color 0.2s ease, color 0.2s ease,
+    border-color 0.2s ease, transform 0.2s ease;
 }
 
 .add-products-button,
@@ -239,20 +234,84 @@
   outline-offset: 3px;
 }
 
-/* Responsive */
+/* RESPONSIVE */
 
 @media (max-width: 768px) {
   .cart-page {
-    padding: 0;
+    padding: 0 8px;
   }
 
   .cart-container {
-    padding: 22px 16px;
+    padding: 22px 14px;
     border-radius: 14px;
   }
 
   .cart-header {
     margin-bottom: 25px;
+  }
+
+  /* La tabla se transforma en una lista de tarjetas */
+
+  .cart-table-wrapper {
+    border: none;
+    overflow: visible;
+  }
+
+  .cart-table {
+    display: block;
+    width: 100%;
+    border-collapse: separate;
+    background: transparent;
+  }
+
+  .cart-table thead {
+    display: none;
+  }
+
+  .cart-table tbody {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .cart-table tbody tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 14px 10px;
+    padding: 15px;
+    background: #fff;
+    border: 1px solid var(--bk-border, #e8ddd2);
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(73, 53, 45, 0.05);
+  }
+
+  .cart-table tbody tr:hover {
+    background: #fff;
+  }
+
+  .cart-table td {
+    padding: 0;
+    border: none;
+  }
+
+  .cart-table .cart-product-cell {
+    grid-column: 1 / -1;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--bk-border, #e8ddd2);
+  }
+
+  .cart-table .cart-price-cell,
+  .cart-table .cart-quantity-cell {
+    grid-column: span 1;
+  }
+
+  .cart-table .cart-subtotal-cell {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 10px;
+    border-top: 1px solid var(--bk-border, #e8ddd2);
   }
 
   .cart-buttons-container,
@@ -286,7 +345,7 @@
 
 @media (max-width: 400px) {
   .cart-container {
-    padding: 20px 12px;
+    padding: 20px 10px;
   }
 
   .cart-empty {
@@ -297,5 +356,77 @@
     flex-direction: column;
     align-items: flex-end;
     gap: 5px;
+  }
+
+  .cart-table tbody tr {
+    padding: 12px;
+    gap: 12px 8px;
+  }
+
+  .cart-product-image {
+    width: 58px;
+    height: 58px;
+    flex-basis: 58px;
+  }
+}
+
+
+.order-button {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  color: #fff;
+  background: var(--bk-red, #c90402);
+  border: 1px solid var(--bk-red, #c90402);
+
+  transition:
+    border-color 0.4s ease,
+    transform 0.2s ease;
+}
+
+/* Onda verde */
+.order-button::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+
+  background: linear-gradient(
+    110deg,
+    #16834d 0%,
+    #20a765 45%,
+    #35c77a 60%,
+    #16834d 100%
+  );
+
+  transform: translateX(-105%);
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Texto por encima de la animación */
+.order-button span {
+  position: relative;
+  z-index: 1;
+}
+
+.order-button:hover {
+  border-color: #16834d;
+  transform: translateY(-1px);
+}
+
+.order-button:hover::before {
+  transform: translateX(0);
+}
+
+.order-button:active {
+  transform: translateY(0);
+}
+
+/* Accesibilidad: usuarios que prefieren menos movimiento */
+@media (prefers-reduced-motion: reduce) {
+  .order-button,
+  .order-button::before {
+    transition: none;
   }
 }

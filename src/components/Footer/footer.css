@@ -1,62 +1,193 @@
-.footer-container{
-    
-    width: 100%;
-    height: 7%;
-    background-color: white;
-    display:flex;
-    justify-content: space-evenly;
-    align-items: center;
-    min-height: 60px;
-    padding-top:15px;
-    padding-bottom:15px;
-    margin-top:auto;
 
+/* BARRA FIJA DE CONTACTO */
+
+.footer-contact-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  z-index: 1000;
+  width: 100%;
+  min-height: 58px;
+  padding: 8px 20px;
+  background: rgba(255, 255, 255, 0.97);
+  backdrop-filter: blur(10px);
+  border-top: 1px solid #e8ddd2;
+  box-shadow: 0 -3px 15px rgba(73, 53, 45, 0.06);
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 35px;
+
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.3s ease, transform 0.3s ease;
 }
 
-.link:hover{
-        text-decoration: none;
-        
-      }
+.footer-contact-bar a {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #49352d;
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
 
-.social-icon{
-    margin-right: 15px;
+.footer-contact-bar a:first-child i {
+  color: #c13584;
+}
+
+.footer-contact-bar a:last-child i {
+  color: #25a56a;
+}
+
+.footer-contact-bar a i {
+  font-size: 1.2rem;
+}
+
+.footer-contact-bar a:hover {
+  color: #c90402;
+}
+
+.footer-contact-bar-hidden {
+  opacity: 0;
+  transform: translateY(100%);
+  pointer-events: none;
 }
 
 
-
-.footer-container i{
-
-    margin-right: 10px;
-}
-
+/* FOOTER COMPLETO */
 
 .footer-container {
-    color:black;
-    font-size: 1.2em;
-    
-    
+  width: 100%;
+  margin-top: auto;
+  background: #fff;
+  border-top: 1px solid #e8ddd2;
+  color: #49352d;
+  font-family: "Poppins", sans-serif;
 }
 
-.link-instagram{
-    color: #ed333b;
-    transition: color 0.3s ease;
+.footer-content {
+  width: min(100% - 40px, 1280px);
+  margin: 0 auto;
+  padding: 32px 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
 }
 
-.link-whatsapp{
-    color: #26a269; 
-    transition: color 0.3s ease;
+.footer-brand {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.footer-brand-name {
+  color: #c90402;
+  font-family: "Lobster", cursive;
+  font-size: 1.8rem;
+}
+
+.footer-brand p {
+  margin: 0;
+  color: #74665e;
+  font-size: 0.9rem;
+}
+
+.footer-social {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.footer-social-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 16px;
+  border: 1px solid #e8ddd2;
+  border-radius: 10px;
+  color: #49352d;
+  text-decoration: none;
+  transition: all 0.25s ease;
+}
+
+.footer-social-link:hover {
+  transform: translateY(-2px);
+  border-color: #c90402;
+  color: #c90402;
+}
+
+.footer-bottom {
+  border-top: 1px solid #f0e8df;
+  padding: 14px 20px;
+  text-align: center;
+  color: #8a7b72;
+  font-size: 0.78rem;
 }
 
 
+/* RESPONSIVE */
 
-.link-instagram:hover{
-    text-decoration: none;
-    color: #f37d83
-  
+@media (max-width: 600px) {
+  .footer-contact-bar {
+    min-height: 54px;
+    gap: 45px;
+  }
+
+  .footer-contact-bar a {
+    font-size: 0.9rem;
+  }
+
+  .footer-content {
+    flex-direction: column;
+    text-align: center;
+    padding: 25px 0;
+    gap: 20px;
+  }
+
+  .footer-social {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .footer-bottom {
+    font-size: 0.7rem;
+    line-height: 1.5;
+  }
+}
+/* INSTAGRAM */
+.footer-social-link.instagram {
+  color: #c13584;
+  border-color: #e8c5d9;
 }
 
-.link-whatsapp:hover{
-    text-decoration: none;
-    color: #54ba8a; 
-  
+.footer-social-link.instagram i {
+  color: #c13584;
+}
+
+.footer-social-link.instagram:hover {
+  color: #a72d73;
+  border-color: #c13584;
+  background-color: #fdf5f9;
+}
+
+/* WHATSAPP */
+.footer-social-link.whatsapp {
+  color: #25a56a;
+  border-color: #c5e7d4;
+}
+
+.footer-social-link.whatsapp i {
+  color: #25a56a;
+}
+
+.footer-social-link.whatsapp:hover {
+  color: #1c8956;
+  border-color: #25a56a;
+  background-color: #f2faf5;
 }

@@ -1,19 +1,33 @@
 
+/* PRODUCTO */
+
 .cart-product-cell {
   min-width: 230px;
 }
 
+.cart-product-cell {
+  display: table-cell;
+}
+
+.cart-product-cell .cart-product-image {
+  display: inline-block;
+}
+
 .cart-product-info {
-  display: flex;
+  display: inline-flex;
   flex-direction: column;
   align-items: flex-start;
+  justify-content: center;
   gap: 5px;
+  vertical-align: middle;
+  max-width: calc(100% - 85px);
 }
 
 .cart-product-info strong {
   color: var(--bk-cacao, #49352d);
   font-size: 0.95rem;
   font-weight: 600;
+  overflow-wrap: anywhere;
 }
 
 .cart-product-image {
@@ -36,18 +50,26 @@
   font-weight: 700;
 }
 
+/* PRECIO */
+
 .cart-price-cell {
   color: var(--bk-cacao, #49352d);
   font-size: 0.95rem;
   white-space: nowrap;
 }
 
+.cart-price-content {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
 .cart-price-cell del {
-  display: block;
-  margin-top: 4px;
   color: #a49a94;
   font-size: 0.8rem;
 }
+
+/* CANTIDAD */
 
 .cart-quantity-cell {
   white-space: nowrap;
@@ -98,9 +120,79 @@
   text-align: center;
 }
 
+/* SUBTOTAL */
+
 .cart-subtotal-cell {
   color: var(--bk-cacao, #49352d);
   font-size: 0.95rem;
   font-weight: 700;
   white-space: nowrap;
+}
+
+/* RESPONSIVE: TARJETAS */
+
+@media (max-width: 768px) {
+  .cart-product-cell {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    gap: 12px;
+  }
+
+  .cart-product-image {
+    flex: 0 0 68px;
+    width: 68px;
+    height: 68px;
+    margin: 0;
+  }
+
+  .cart-product-info {
+    display: flex;
+    min-width: 0;
+    max-width: none;
+    flex: 1;
+    align-items: flex-start;
+  }
+
+  .cart-product-info strong {
+    font-size: 0.95rem;
+  }
+
+  .cart-price-cell,
+  .cart-quantity-cell,
+  .cart-subtotal-cell {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    min-width: 0;
+    white-space: normal;
+    gap: 6px;
+  }
+
+  .cart-price-content {
+    gap: 3px;
+  }
+
+  .cart-price-cell::before,
+  .cart-quantity-cell::before,
+  .cart-subtotal-cell::before {
+    content: attr(data-label);
+    color: var(--bk-muted, #74665e);
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+
+  .cart-subtotal-cell {
+    align-items: flex-end;
+    text-align: right;
+  }
+
+  .cart-quantity-control {
+    gap: 8px;
+  }
+
+  .quantity-button {
+    width: 28px;
+    height: 28px;
+  }
 }

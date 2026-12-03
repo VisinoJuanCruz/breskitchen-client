@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from "react";
 import Container from "react-bootstrap/Container";
 import Nav from "react-bootstrap/Nav";
 import Navbar from "react-bootstrap/Navbar";
@@ -8,54 +9,99 @@ import "./header.css";
 
 function Header({ onLogout, isLoggedIn, cakesInOfer = [] }) {
   const navigate = useNavigate();
+  const [expanded, setExpanded] = useState(false);
 
   const handleLogoutClick = async () => {
     await onLogout();
+    navigate("/");
   };
 
+  const navbarRef = useRef(null);
+
+useEffect(() => {
+  const handleOutsideClick = (event) => {
+    if (
+      expanded &&
+      navbarRef.current &&
+      !navbarRef.current.contains(event.target)
+    ) {
+      setExpanded(false);
+    }
+  };
+
+  document.addEventListener("mousedown", handleOutsideClick);
+
+  return () => {
+    document.removeEventListener("mousedown", handleOutsideClick);
+  };
+}, [expanded]);
+
   return (
-    <Navbar expand="lg" className="site-navbar bg-body-tertiary">
+    <Navbar
+  ref={navbarRef}
+  expanded={expanded}
+  onToggle={setExpanded}
+  collapseOnSelect
+  expand="lg"
+  className="site-navbar"
+>
       <Container className="header-container">
-        <Navbar.Brand className="header-title" as={Link} to="/">
-          <img
-            className="img-logo"
-            src="https://i.imgur.com/FS05DJJ.jpg"
-            alt="Breskitchen"
-          />
+        <Navbar.Brand
+          className="header-brand"
+          as={Link}
+          to="/"
+          aria-label="Breskitchen - Inicio"
+        >
+          <span className="header-logo-container">
+            <img
+              className="img-logo"
+              src="https://i.imgur.com/FS05DJJ.jpg"
+              alt=""
+            />
+          </span>
+
+          <span className="header-brand-name">Breskitchen</span>
         </Navbar.Brand>
 
-        <Navbar.Toggle aria-controls="basic-navbar-nav" />
+        <Navbar.Toggle
+          aria-controls="basic-navbar-nav"
+          aria-label="Abrir menú de navegación"
+        />
 
         <Navbar.Collapse id="basic-navbar-nav">
-          <Nav className="me-auto">
+          <Nav className="ms-auto header-nav">
             <Nav.Link as={Link} to="/">
-              Inicio 🏠
+              Inicio
             </Nav.Link>
 
             <Nav.Link as={Link} to="/productos">
-              Productos 🍰
+              Productos
             </Nav.Link>
 
             {cakesInOfer.length > 0 && (
               <Nav.Link as={Link} to="/ofertas">
-                Ofertas 💸
+                Ofertas
               </Nav.Link>
             )}
 
             <Nav.Link as={Link} to="/price-list">
-              Listado de precios 📋
+              Lista de precios
             </Nav.Link>
 
             <Nav.Link as={Link} to="/cart">
-              Mi carrito 🛒
+              Mi carrito
             </Nav.Link>
 
             <Nav.Link as={Link} to="/sobre-mi">
-              Sobre mí 👩🏻
+              Sobre mí
             </Nav.Link>
 
             {isLoggedIn ? (
-              <NavDropdown title="Mi emprendimiento" id="basic-nav-dropdown">
+              <NavDropdown
+                title="Mi emprendimiento"
+                id="basic-nav-dropdown"
+                className="header-dropdown"
+              >
                 <NavDropdown.Item as={Link} to="/stock">
                   Mis ingredientes
                 </NavDropdown.Item>

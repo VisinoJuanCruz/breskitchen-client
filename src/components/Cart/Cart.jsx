@@ -211,12 +211,12 @@ const Cart = ({ cakes = [], cakesLoading = false }) => {
                 </button>
 
                 <button
-                  type="button"
-                  onClick={createWhatsAppMessage}
-                  className="order-button"
-                >
-                  Realizar pedido por WhatsApp
-                </button>
+  type="button"
+  onClick={createWhatsAppMessage}
+  className="order-button"
+>
+  <span>Realizar pedido por WhatsApp</span>
+</button>
               </div>
             </div>
           </>

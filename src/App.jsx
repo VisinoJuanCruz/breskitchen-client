@@ -2,6 +2,7 @@ import { useState, useEffect, useCallback } from "react";
 import { BrowserRouter as Router, Route, Routes } from "react-router-dom";
 import axios from "axios";
 import "./app.css";
+import PublicFooter from "./components/Footer/PublicFooter";
 
 // Componentes
 import Header from "./components/Header/Header";
@@ -44,6 +45,8 @@ function App() {
     }
   }, []);
 
+
+  
   useEffect(() => {
     const controller = new AbortController();
 
@@ -208,7 +211,7 @@ function App() {
               </Routes>
             </div>
 
-            <Footer />
+            <PublicFooter />
           </div>
         </header>
       </div>

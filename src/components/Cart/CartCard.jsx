@@ -6,6 +6,7 @@ import Swal from "sweetalert2";
 const CartCard = ({ cake, updateCartQuantity, formatPrice }) => {
   const quantity = Number(cake.quantity) || 1;
   const subtotal = Number(cake.price) * quantity;
+
   const hasDiscount =
     cake.ofer === true &&
     Number(cake.basePrice) > Number(cake.price);
@@ -48,18 +49,22 @@ const CartCard = ({ cake, updateCartQuantity, formatPrice }) => {
 
         <div className="cart-product-info">
           <strong>{cake.name}</strong>
-          {hasDiscount && <span className="cart-offer-label">En oferta</span>}
+          {hasDiscount && (
+            <span className="cart-offer-label">En oferta</span>
+          )}
         </div>
       </td>
 
-      <td className="cart-price-cell">
-        <span>{formatPrice(cake.price)}</span>
-        {hasDiscount && (
-          <del>{formatPrice(cake.basePrice)}</del>
-        )}
+      <td className="cart-price-cell" data-label="Precio unitario">
+        <div className="cart-price-content">
+          <span>{formatPrice(cake.price)}</span>
+          {hasDiscount && (
+            <del>{formatPrice(cake.basePrice)}</del>
+          )}
+        </div>
       </td>
 
-      <td className="cart-quantity-cell">
+      <td className="cart-quantity-cell" data-label="Cantidad">
         <div className="cart-quantity-control">
           <button
             className="quantity-button"
@@ -83,7 +88,7 @@ const CartCard = ({ cake, updateCartQuantity, formatPrice }) => {
         </div>
       </td>
 
-      <td className="cart-subtotal-cell">
+      <td className="cart-subtotal-cell" data-label="Subtotal">
         <strong>{formatPrice(subtotal)}</strong>
       </td>
     </tr>
