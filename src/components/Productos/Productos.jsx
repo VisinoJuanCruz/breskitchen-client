@@ -1,10 +1,9 @@
-
 import React, { useMemo, useState } from "react";
 import CakeCard from "../Cards/CakeCard.jsx";
 import "./productos.css";
 
 const Productos = ({
-  isLoggedIn,
+  isAdmin,
   cakes = [],
   loading = false,
 }) => {
@@ -138,7 +137,7 @@ const Productos = ({
                   <CakeCard
                     key={item._id}
                     item={item}
-                    isLoggedIn={isLoggedIn}
+                    isAdmin={isAdmin}
                   />
                 ))}
               </div>

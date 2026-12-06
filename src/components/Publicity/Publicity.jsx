@@ -1,4 +1,3 @@
-
 import { Link } from "react-router-dom";
 import CarouselProducts from "../Carousel/Carousel.jsx";
 import CakeList from "../Carousel/CakeList.jsx";
@@ -9,7 +8,7 @@ import "./publicity.css";
 const LOGO_URL = "https://i.imgur.com/FS05DJJ.jpg";
 
 export default function Publicity({
-  isLoggedIn,
+  isAdmin,
   cakes = [],
   loading = true,
   loadError = "",
@@ -177,7 +176,7 @@ export default function Publicity({
           <>
             <CakeList
               cakes={products}
-              isLoggedIn={isLoggedIn}
+              isAdmin={isAdmin}
             />
 
             <div className="publicity-section-action">
@@ -221,7 +220,7 @@ export default function Publicity({
 
           <CakeList
             cakes={oferCakes}
-            isLoggedIn={isLoggedIn}
+            isAdmin={isAdmin}
           />
 
           <div className="publicity-section-action">
@@ -257,7 +256,7 @@ export default function Publicity({
 
           <CakeList
             cakes={outstandingCakes}
-            isLoggedIn={isLoggedIn}
+            isAdmin={isAdmin}
           />
 
         </section>

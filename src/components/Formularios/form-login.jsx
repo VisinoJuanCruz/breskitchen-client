@@ -1,4 +1,3 @@
-
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import * as AuthApi from "../../api/auth.api";
@@ -42,7 +41,7 @@ const LoginForm = ({ onLoginSuccess }) => {
         localStorage.setItem("isLoggedIn", "true");
         localStorage.setItem("username", formData.username);
 
-        onLoginSuccess();
+        onLoginSuccess(response);
         navigate("/");
       } else {
         setError("Usuario o contraseña incorrectos.");

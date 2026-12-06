@@ -18,12 +18,15 @@ import RecipeForm from "./components/Formularios/form-recipes";
 import EditRecipe from "./components/EditRecipe/EditRecipe";
 import Cart from "./components/Cart/Cart.jsx";
 import ListaDePrecios from "./components/ListaDePrecios/ListaDePrecios.jsx";
+import RequireAdmin from "./components/Auth/RequireAdmin.jsx";
 
 import { API_URL } from "./api/config.js";
+
 function App() {
-  const [isLoggedIn, setIsLoggedIn] = useState(
-    () => localStorage.getItem("isLoggedIn") === "true",
-  );
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const [role, setRole] = useState(null);
+  const [authLoading, setAuthLoading] = useState(true);
+  const isAdmin = isLoggedIn && role === "ADMIN";
 
   const [cakes, setCakes] = useState([]);
   const [cakesLoading, setCakesLoading] = useState(true);
@@ -47,8 +50,6 @@ function App() {
     }
   }, []);
 
-
-  
   useEffect(() => {
     const controller = new AbortController();
 
@@ -72,11 +73,15 @@ function App() {
         });
 
         setIsLoggedIn(response.data.success === true);
+        setRole(response.data.role || null);
       } catch (error) {
         if (!controller.signal.aborted) {
           console.error("Error al verificar la autenticación:", error);
           setIsLoggedIn(false);
+          setRole(null);
         }
+      } finally {
+        setAuthLoading(false);
       }
     };
 
@@ -92,8 +97,11 @@ function App() {
   // Se calculan a partir de cakes, sin mantener otro estado duplicado.
   const cakesInOfer = cakes.filter((cake) => cake.ofer === true);
 
-  const handleLoginSuccess = () => {
+  const handleLoginSuccess = (loginResult) => {
     setIsLoggedIn(true);
+    setRole(loginResult?.role || "USER");
+    localStorage.setItem("isLoggedIn", "true");
+    localStorage.setItem("role", loginResult?.role || "USER");
   };
 
   const handleLogout = async () => {
@@ -109,8 +117,10 @@ function App() {
       if (response.data.success) {
         localStorage.removeItem("isLoggedIn");
         localStorage.removeItem("username");
+        localStorage.removeItem("role");
 
         setIsLoggedIn(false);
+        setRole(null);
         window.location.href = "/";
       } else {
         console.error("Error al cerrar sesión:", response.data.message);
@@ -120,6 +130,10 @@ function App() {
     }
   };
 
+  if (authLoading) {
+    return null; // O un componente de carga si lo prefieres
+  }
+
   return (
     <Router>
       <div>
@@ -128,6 +142,7 @@ function App() {
             <Header
               onLogout={handleLogout}
               isLoggedIn={isLoggedIn}
+              isAdmin={isAdmin}
               cakesInOfer={cakesInOfer}
             />
 
@@ -140,7 +155,7 @@ function App() {
                       cakes={cakes}
                       loading={cakesLoading}
                       loadError={cakesError}
-                      isLoggedIn={isLoggedIn}
+                      isAdmin={isAdmin}
                     />
                   }
                 />
@@ -151,7 +166,7 @@ function App() {
                   path="/productos"
                   element={
                     <Productos
-                      isLoggedIn={isLoggedIn}
+                      isAdmin={isAdmin}
                       cakes={cakes}
                       loading={cakesLoading}
                     />
@@ -162,24 +177,56 @@ function App() {
                   path="/ofertas"
                   element={
                     <Ofertas
-                      isLoggedIn={isLoggedIn}
+                      isAdmin={isAdmin}
                       cakes={cakesInOfer}
                       loading={cakesLoading}
                     />
                   }
                 />
 
-                <Route path="/stock" element={<Stock />} />
+                <Route
+                  path="/stock"
+                  element={
+                    <RequireAdmin isAuthenticated={isLoggedIn} isAdmin={isAdmin} authLoading={authLoading}>
+                      <Stock />
+                    </RequireAdmin>
+                  }
+                />
 
-                <Route path="/add-ingredient" element={<IngredientForm />} />
+                <Route
+                  path="/add-ingredient"
+                  element={
+                    <RequireAdmin isAuthenticated={isLoggedIn} isAdmin={isAdmin} authLoading={authLoading}>
+                      <IngredientForm />
+                    </RequireAdmin>
+                  }
+                />
 
-                <Route path="/add-recipe" element={<RecipeForm />} />
+                <Route
+                  path="/add-recipe"
+                  element={
+                    <RequireAdmin isAuthenticated={isLoggedIn} isAdmin={isAdmin} authLoading={authLoading}>
+                      <RecipeForm />
+                    </RequireAdmin>
+                  }
+                />
 
-                <Route path="/recipes" element={<Recipes />} />
+                <Route
+                  path="/recipes"
+                  element={
+                    <RequireAdmin isAuthenticated={isLoggedIn} isAdmin={isAdmin} authLoading={authLoading}>
+                      <Recipes />
+                    </RequireAdmin>
+                  }
+                />
 
                 <Route
                   path="/editar-receta/:id"
-                  element={<EditRecipe onRecipeUpdated={fetchCakes} />}
+                  element={
+                    <RequireAdmin isAuthenticated={isLoggedIn} isAdmin={isAdmin} authLoading={authLoading}>
+                      <EditRecipe onRecipeUpdated={fetchCakes} />
+                    </RequireAdmin>
+                  }
                 />
 
                 <Route
@@ -191,7 +238,7 @@ function App() {
                   path="/price-list"
                   element={
                     <ListaDePrecios
-                      isLoggedIn={isLoggedIn}
+                      isLoggedIn={isAdmin}
                       cakes={cakes}
                       cakesLoading={cakesLoading}
                       onCakeUpdated={(updatedCake) => {
@@ -215,6 +262,19 @@ function App() {
                       cakesLoading={cakesLoading}
                       cakesError={cakesError}
                     />
+                  }
+                />
+
+                <Route
+                  path="/admin"
+                  element={
+                    <RequireAdmin
+                      isAuthenticated={isLoggedIn}
+                      isAdmin={isAdmin}
+                      authLoading={authLoading}
+                    >
+                      {/* Componente o página de administración */}
+                    </RequireAdmin>
                   }
                 />
               </Routes>

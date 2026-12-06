@@ -3,7 +3,7 @@ import CakeCard from "../Cards/CakeCard.jsx";
 import Spinner from "react-bootstrap/Spinner";
 import "./cakelist.css";
 
-const CakeList = ({ cakes, isLoggedIn, loading = false }) => {
+const CakeList = ({ cakes, isAdmin = false, loading = false }) => {
   const [startIndex, setStartIndex] = useState(0);
   const [visibleCards, setVisibleCards] = useState(4);
 
@@ -60,7 +60,7 @@ const CakeList = ({ cakes, isLoggedIn, loading = false }) => {
             <CakeCard
               key={item._id}
               item={item}
-              isLoggedIn={isLoggedIn}
+              isAdmin={isAdmin}
             />
           ))}
       </div>

@@ -1,10 +1,9 @@
-
 import React from "react";
 import CakeCard from "../Cards/CakeCard.jsx";
 import "./ofertas.css";
 
 const Ofertas = ({
-  isLoggedIn,
+  isAdmin,
   cakes = [],
   loading = false,
 }) => {
@@ -46,7 +45,7 @@ const Ofertas = ({
             <CakeCard
               key={item._id}
               item={item}
-              isLoggedIn={isLoggedIn}
+              isAdmin={isAdmin}
             />
           ))}
         </section>

@@ -7,7 +7,7 @@ import { Link, useNavigate } from "react-router-dom";
 
 import "./header.css";
 
-function Header({ onLogout, isLoggedIn, cakesInOfer = [] }) {
+function Header({ onLogout, isLoggedIn, isAdmin = false, cakesInOfer = [] }) {
   const navigate = useNavigate();
   const [expanded, setExpanded] = useState(false);
 
@@ -18,33 +18,33 @@ function Header({ onLogout, isLoggedIn, cakesInOfer = [] }) {
 
   const navbarRef = useRef(null);
 
-useEffect(() => {
-  const handleOutsideClick = (event) => {
-    if (
-      expanded &&
-      navbarRef.current &&
-      !navbarRef.current.contains(event.target)
-    ) {
-      setExpanded(false);
-    }
-  };
+  useEffect(() => {
+    const handleOutsideClick = (event) => {
+      if (
+        expanded &&
+        navbarRef.current &&
+        !navbarRef.current.contains(event.target)
+      ) {
+        setExpanded(false);
+      }
+    };
 
-  document.addEventListener("mousedown", handleOutsideClick);
+    document.addEventListener("mousedown", handleOutsideClick);
 
-  return () => {
-    document.removeEventListener("mousedown", handleOutsideClick);
-  };
-}, [expanded]);
+    return () => {
+      document.removeEventListener("mousedown", handleOutsideClick);
+    };
+  }, [expanded]);
 
   return (
     <Navbar
-  ref={navbarRef}
-  expanded={expanded}
-  onToggle={setExpanded}
-  collapseOnSelect
-  expand="lg"
-  className="site-navbar"
->
+      ref={navbarRef}
+      expanded={expanded}
+      onToggle={setExpanded}
+      collapseOnSelect
+      expand="lg"
+      className="site-navbar"
+    >
       <Container className="header-container">
         <Navbar.Brand
           className="header-brand"
@@ -96,7 +96,7 @@ useEffect(() => {
               Sobre mí
             </Nav.Link>
 
-            {isLoggedIn ? (
+            {isAdmin ? (
               <NavDropdown
                 title="Mi emprendimiento"
                 id="basic-nav-dropdown"
@@ -124,6 +124,10 @@ useEffect(() => {
                   Cerrar sesión
                 </NavDropdown.Item>
               </NavDropdown>
+            ) : isLoggedIn ? (
+              <Nav.Link onClick={handleLogoutClick}>
+                Cerrar sesión
+              </Nav.Link>
             ) : (
               <Nav.Link as={Link} to="/login">
                 Iniciar sesión

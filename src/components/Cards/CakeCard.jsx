@@ -10,7 +10,7 @@ const formatPrice = (value) =>
     maximumFractionDigits: 0,
   }).format(Number(value) || 0);
 
-export default function CakeCard({ item, isLoggedIn }) {
+export default function CakeCard({ item, isAdmin = false }) {
   const basePrice = Number(item?.price) || 0;
   const discountRate = Math.min(
     100,
@@ -131,7 +131,7 @@ export default function CakeCard({ item, isLoggedIn }) {
       </div>
 
       <div className="product-card__actions">
-        {isLoggedIn ? (
+        {isAdmin ? (
           <Link
             to={`/editar-receta/${item._id}`}
             className="product-card__edit-button"
