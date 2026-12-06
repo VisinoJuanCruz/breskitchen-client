@@ -1,7 +1,9 @@
 import { API_URL } from "./config";
 
 export async function getAll() {
-  const response = await fetch(`${API_URL}/api/cakes`);
+  const response = await fetch(`${API_URL}/api/cakes/admin/all`, {
+    credentials: "include",
+  });
 
   if (!response.ok) {
     throw new Error("Error al obtener las recetas");
@@ -11,7 +13,9 @@ export async function getAll() {
 }
 
 export async function getOne(id) {
-  const response = await fetch(`${API_URL}/api/cakes/${id}`);
+  const response = await fetch(`${API_URL}/api/cakes/${id}`, {
+    credentials: "include",
+  });
 
   if (!response.ok) {
     throw new Error("Error al obtener la receta");

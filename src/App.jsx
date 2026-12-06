@@ -7,7 +7,7 @@ import PublicFooter from "./components/Footer/PublicFooter";
 // Componentes
 import Header from "./components/Header/Header";
 import LoginForm from "./components/Formularios/form-login";
-import Publicity from "./components/Publicity/Publicity";
+import Publicity from "./components/Publicity/Publicity.jsx";
 import SobreMi from "./components/SobreMi/SobreMi";
 import Productos from "./components/Productos/Productos";
 import Ofertas from "./components/Ofertas/Ofertas";
@@ -18,7 +18,6 @@ import RecipeForm from "./components/Formularios/form-recipes";
 import EditRecipe from "./components/EditRecipe/EditRecipe";
 import Cart from "./components/Cart/Cart.jsx";
 import ListaDePrecios from "./components/ListaDePrecios/ListaDePrecios.jsx";
-import Footer from "./components/Footer/Footer.jsx";
 
 import { API_URL } from "./api/config.js";
 function App() {
@@ -28,8 +27,10 @@ function App() {
 
   const [cakes, setCakes] = useState([]);
   const [cakesLoading, setCakesLoading] = useState(true);
+  const [cakesError, setCakesError] = useState("");
 
   const fetchCakes = useCallback(async (signal) => {
+    setCakesError("");
     try {
       const response = await axios.get(`${API_URL}/api/cakes`, {
         signal,
@@ -38,7 +39,8 @@ function App() {
       setCakes(Array.isArray(response.data) ? response.data : []);
     } catch (error) {
       if (!signal?.aborted) {
-        console.error("Error al actualizar las recetas:", error);
+        console.error("Error al actualizar el catálogo:", error);
+        setCakesError("No pudimos conectar con el catálogo.");
       }
 
       throw error;
@@ -137,6 +139,7 @@ function App() {
                     <Publicity
                       cakes={cakes}
                       loading={cakesLoading}
+                      loadError={cakesError}
                       isLoggedIn={isLoggedIn}
                     />
                   }
@@ -206,7 +209,13 @@ function App() {
 
                 <Route
                   path="/cart"
-                  element={<Cart cakes={cakes} cakesLoading={cakesLoading} />}
+                  element={
+                    <Cart
+                      cakes={cakes}
+                      cakesLoading={cakesLoading}
+                      cakesError={cakesError}
+                    />
+                  }
                 />
               </Routes>
             </div>

@@ -9,7 +9,7 @@ const CakeList = ({ cakes, isLoggedIn, loading = false }) => {
 
   useEffect(() => {
     const updateVisibleCards = () => {
-      if (window.innerWidth < 450) {
+      if (window.innerWidth < 361) {
         setVisibleCards(1);
       } else if (window.innerWidth < 768) {
         setVisibleCards(2);

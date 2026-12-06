@@ -1,4 +1,3 @@
-
 import React, { useEffect, useState } from "react";
 import IngredientTable from "./IngredientTable";
 import EditIngredientModal from "./EditIngredientModal";
@@ -14,7 +13,7 @@ export default function Stock() {
   const loadIngredients = async () => {
     try {
       setLoadError(false);
-      const data = await getAll();
+      const data = await getAll({ includeArchived: true });
       setIngredients(data);
     } catch (error) {
       console.error("Error al cargar ingredientes:", error);
@@ -36,13 +35,12 @@ export default function Stock() {
             <span className="ingredients-eyebrow">Mi emprendimiento</span>
             <h1 className="ingredients-list-title">Mi stock</h1>
             <p className="ingredients-page-description">
-              Consultá tus ingredientes, precios y niveles de stock.
+              Administrá ingredientes, precios, historial y estado de uso.
             </p>
           </div>
-
           <div className="ingredients-header-count">
-            <span>{ingredients.length}</span>
-            <small>ingredientes</small>
+            <span>{ingredients.filter((item) => item.isActive !== false).length}</span>
+            <small>activos</small>
           </div>
         </header>
 
@@ -54,9 +52,7 @@ export default function Stock() {
         ) : loadError ? (
           <div className="ingredients-state ingredients-state-error">
             <p>No se pudieron cargar los ingredientes.</p>
-            <button type="button" onClick={loadIngredients}>
-              Reintentar
-            </button>
+            <button type="button" onClick={loadIngredients}>Reintentar</button>
           </div>
         ) : (
           <IngredientTable

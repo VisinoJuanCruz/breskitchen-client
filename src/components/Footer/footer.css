@@ -1,50 +1,54 @@
 
-/* BARRA FIJA DE CONTACTO */
+/* BARRA FLOTANTE DE CONTACTO */
 
 .footer-contact-bar {
   position: fixed;
   bottom: 0;
   left: 0;
   z-index: 1000;
-  width: 100%;
-  min-height: 58px;
-  padding: 8px 20px;
-  background: rgba(255, 255, 255, 0.97);
-  backdrop-filter: blur(10px);
-  border-top: 1px solid #e8ddd2;
-  box-shadow: 0 -3px 15px rgba(73, 53, 45, 0.06);
 
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: 35px;
+  gap: 38px;
+
+  width: 100%;
+  min-height: 58px;
+  padding: 8px 20px;
+
+  background: rgba(255, 255, 255, 0.97);
+  backdrop-filter: blur(10px);
+
+  border-top: 1px solid #e8ddd2;
+  box-shadow: 0 -3px 15px rgba(73, 53, 45, 0.06);
 
   opacity: 1;
   transform: translateY(0);
-  transition: opacity 0.3s ease, transform 0.3s ease;
+
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s ease;
 }
 
 .footer-contact-bar a {
   display: flex;
   align-items: center;
   gap: 9px;
+
   color: #49352d;
   text-decoration: none;
   font-size: 0.95rem;
-  font-weight: 500;
+  font-weight: 600;
+
   transition: color 0.2s ease;
 }
 
-.footer-contact-bar a:first-child i {
+.contact-bar-instagram svg {
   color: #c13584;
 }
 
-.footer-contact-bar a:last-child i {
+.contact-bar-whatsapp svg {
   color: #25a56a;
-}
-
-.footer-contact-bar a i {
-  font-size: 1.2rem;
 }
 
 .footer-contact-bar a:hover {
@@ -57,27 +61,28 @@
   pointer-events: none;
 }
 
-
 /* FOOTER COMPLETO */
 
 .footer-container {
   width: 100%;
   margin-top: auto;
+
   background: #fff;
   border-top: 1px solid #e8ddd2;
+
   color: #49352d;
   font-family: "Poppins", sans-serif;
 }
 
 .footer-content {
-  width: min(100% - 40px, 1280px);
-  margin: 0 auto;
-  padding: 32px 0;
-
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 30px;
+
+  width: min(calc(100% - 40px), 1280px);
+  margin: 0 auto;
+  padding: 35px 0;
 }
 
 .footer-brand {
@@ -89,7 +94,7 @@
 .footer-brand-name {
   color: #c90402;
   font-family: "Lobster", cursive;
-  font-size: 1.8rem;
+  font-size: 1.9rem;
 }
 
 .footer-brand p {
@@ -101,35 +106,70 @@
 .footer-social {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 14px;
 }
 
 .footer-social-link {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 9px;
-  padding: 10px 16px;
+
+  padding: 11px 17px;
+
   border: 1px solid #e8ddd2;
   border-radius: 10px;
+
   color: #49352d;
   text-decoration: none;
-  transition: all 0.25s ease;
+  font-size: 0.9rem;
+  font-weight: 600;
+
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease,
+    background-color 0.25s ease;
 }
 
 .footer-social-link:hover {
   transform: translateY(-2px);
-  border-color: #c90402;
-  color: #c90402;
 }
+
+/* INSTAGRAM */
+
+.footer-social-link.instagram {
+  color: #c13584;
+  border-color: #e8c5d9;
+}
+
+.footer-social-link.instagram:hover {
+  border-color: #c13584;
+  background: #fdf5f9;
+}
+
+/* WHATSAPP */
+
+.footer-social-link.whatsapp {
+  color: #25a56a;
+  border-color: #c5e7d4;
+}
+
+.footer-social-link.whatsapp:hover {
+  border-color: #25a56a;
+  background: #f2faf5;
+}
+
+/* COPYRIGHT */
 
 .footer-bottom {
+  padding: 15px 20px;
+
   border-top: 1px solid #f0e8df;
-  padding: 14px 20px;
-  text-align: center;
+
   color: #8a7b72;
   font-size: 0.78rem;
+  text-align: center;
 }
-
 
 /* RESPONSIVE */
 
@@ -146,8 +186,8 @@
   .footer-content {
     flex-direction: column;
     text-align: center;
-    padding: 25px 0;
-    gap: 20px;
+    padding: 28px 0;
+    gap: 22px;
   }
 
   .footer-social {
@@ -160,34 +200,10 @@
     line-height: 1.5;
   }
 }
-/* INSTAGRAM */
-.footer-social-link.instagram {
-  color: #c13584;
-  border-color: #e8c5d9;
-}
 
-.footer-social-link.instagram i {
-  color: #c13584;
-}
-
-.footer-social-link.instagram:hover {
-  color: #a72d73;
-  border-color: #c13584;
-  background-color: #fdf5f9;
-}
-
-/* WHATSAPP */
-.footer-social-link.whatsapp {
-  color: #25a56a;
-  border-color: #c5e7d4;
-}
-
-.footer-social-link.whatsapp i {
-  color: #25a56a;
-}
-
-.footer-social-link.whatsapp:hover {
-  color: #1c8956;
-  border-color: #25a56a;
-  background-color: #f2faf5;
+@media (prefers-reduced-motion: reduce) {
+  .footer-contact-bar,
+  .footer-social-link {
+    transition: none;
+  }
 }

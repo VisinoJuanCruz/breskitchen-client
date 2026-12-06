@@ -136,11 +136,10 @@
 }
 
 .productos-list-container {
-  display: flex;
-  justify-content: center;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   align-items: stretch;
-  flex-wrap: wrap;
-  gap: 20px;
+  gap: 22px;
   width: 100%;
 }
 
@@ -227,10 +226,24 @@
   }
 
   .productos-list-container {
-    gap: 14px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
   }
 
   .productos-empty {
     padding: 40px 16px;
+  }
+}
+
+@media (min-width: 601px) and (max-width: 950px) {
+  .productos-list-container {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+}
+
+@media (max-width: 360px) {
+  .productos-list-container {
+    grid-template-columns: 1fr;
   }
 }

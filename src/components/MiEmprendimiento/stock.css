@@ -720,3 +720,119 @@
     transition: none;
   }
 }
+
+
+/* Ingredientes archivados e historial de precios */
+.ingredient-row-archived {
+  background: #faf7f3;
+  opacity: 0.82;
+}
+
+.ingredient-archived-label {
+  display: inline-block;
+  width: fit-content;
+  color: #95601d;
+  background: #fff3df;
+  border-radius: 5px;
+  padding: 3px 7px;
+  font-size: 0.68rem;
+  font-weight: 600;
+}
+
+.ingredient-modal-archive {
+  min-height: 36px;
+  padding: 8px 11px;
+  color: #95601d;
+  background: #fff8eb;
+  border: 1px solid #ead5ad;
+  border-radius: 7px;
+  font: inherit;
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.ingredient-modal-archive:hover {
+  background: #fff0d4;
+}
+
+.ingredient-modal-actions-expanded {
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.ingredient-modal-secondary-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ingredient-history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 230px;
+  overflow-y: auto;
+}
+
+.ingredient-history-item {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px 12px;
+  padding: 10px 12px;
+  background: #fffdfb;
+  border: 1px solid var(--bk-border, #e8ddd2);
+  border-radius: 8px;
+}
+
+.ingredient-history-prices {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--bk-muted, #74665e);
+  font-size: 0.86rem;
+}
+
+.ingredient-history-prices strong {
+  color: var(--bk-cacao, #49352d);
+}
+
+.ingredient-history-item time {
+  color: var(--bk-muted, #74665e);
+  font-size: 0.72rem;
+  white-space: nowrap;
+}
+
+.ingredient-history-item small {
+  grid-column: 1 / -1;
+  color: var(--bk-muted, #74665e);
+  font-size: 0.72rem;
+}
+
+.ingredient-history-empty {
+  margin: 0;
+  color: var(--bk-muted, #74665e);
+  font-size: 0.82rem;
+}
+
+@media (max-width: 650px) {
+  .ingredient-modal-actions-expanded {
+    align-items: stretch;
+  }
+
+  .ingredient-modal-secondary-actions,
+  .ingredient-modal-main-actions {
+    width: 100%;
+    flex-direction: column;
+  }
+
+  .ingredient-modal-secondary-actions button,
+  .ingredient-modal-main-actions button {
+    width: 100%;
+  }
+
+  .ingredient-history-item {
+    grid-template-columns: 1fr;
+  }
+}

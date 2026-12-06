@@ -1,19 +1,13 @@
-
-import React from "react";
 import "./cartcard.css";
 import Swal from "sweetalert2";
 
 const CartCard = ({ cake, updateCartQuantity, formatPrice }) => {
   const quantity = Number(cake.quantity) || 1;
   const subtotal = Number(cake.price) * quantity;
-
   const hasDiscount =
-    cake.ofer === true &&
-    Number(cake.basePrice) > Number(cake.price);
+    cake.ofer === true && Number(cake.basePrice) > Number(cake.price);
 
-  const handleIncrease = () => {
-    updateCartQuantity(cake._id, quantity + 1);
-  };
+  const handleIncrease = () => updateCartQuantity(cake._id, quantity + 1);
 
   const handleDecrease = () => {
     if (quantity > 1) {
@@ -30,27 +24,21 @@ const CartCard = ({ cake, updateCartQuantity, formatPrice }) => {
       confirmButtonColor: "#c90402",
       cancelButtonColor: "#74665e",
     }).then((result) => {
-      if (result.isConfirmed) {
-        updateCartQuantity(cake._id, 0);
-      }
+      if (result.isConfirmed) updateCartQuantity(cake._id, 0);
     });
   };
 
   return (
-    <tr className="cart-table-row">
+    <tr className={`cart-table-row ${cake.unavailable ? "is-unavailable" : ""}`}>
       <td className="cart-product-cell">
         {cake.image && (
-          <img
-            src={cake.image}
-            alt={cake.name}
-            className="cart-product-image"
-          />
+          <img src={cake.image} alt={cake.name} className="cart-product-image" />
         )}
-
         <div className="cart-product-info">
           <strong>{cake.name}</strong>
-          {hasDiscount && (
-            <span className="cart-offer-label">En oferta</span>
+          {hasDiscount && <span className="cart-offer-label">En oferta</span>}
+          {cake.unavailable && (
+            <span className="cart-unavailable-label">No disponible</span>
           )}
         </div>
       </td>
@@ -58,9 +46,7 @@ const CartCard = ({ cake, updateCartQuantity, formatPrice }) => {
       <td className="cart-price-cell" data-label="Precio unitario">
         <div className="cart-price-content">
           <span>{formatPrice(cake.price)}</span>
-          {hasDiscount && (
-            <del>{formatPrice(cake.basePrice)}</del>
-          )}
+          {hasDiscount && <del>{formatPrice(cake.basePrice)}</del>}
         </div>
       </td>
 
@@ -74,9 +60,7 @@ const CartCard = ({ cake, updateCartQuantity, formatPrice }) => {
           >
             −
           </button>
-
           <span className="cart-item-quantity">{quantity}</span>
-
           <button
             className="quantity-button"
             onClick={handleIncrease}

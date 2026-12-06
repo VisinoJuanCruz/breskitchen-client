@@ -3,19 +3,23 @@ import { Link } from "react-router-dom";
 import "./cakecard.css";
 import Swal from "sweetalert2";
 
+const formatPrice = (value) =>
+  new Intl.NumberFormat("es-AR", {
+    style: "currency",
+    currency: "ARS",
+    maximumFractionDigits: 0,
+  }).format(Number(value) || 0);
+
 export default function CakeCard({ item, isLoggedIn }) {
-  const priceClassName = `product-card__price ${
-    item.ofer ? "en-oferta" : ""
-  }`;
-
-  const getFinalPrice = (product) => {
-    const price = Number(product.price) || 0;
-    const discountRate = Number(product.discountRate) || 0;
-
-    return product.ofer === true
-      ? price * (1 - discountRate / 100)
-      : price;
-  };
+  const basePrice = Number(item?.price) || 0;
+  const discountRate = Math.min(
+    100,
+    Math.max(0, Number(item?.discountRate) || 0)
+  );
+  const isOnSale = item?.ofer === true && discountRate > 0;
+  const finalPrice = isOnSale
+    ? basePrice * (1 - discountRate / 100)
+    : basePrice;
 
   const addToCart = () => {
     if (!item?._id) {
@@ -27,10 +31,7 @@ export default function CakeCard({ item, isLoggedIn }) {
 
     try {
       cart = JSON.parse(localStorage.getItem("cart")) || [];
-
-      if (!Array.isArray(cart)) {
-        cart = [];
-      }
+      if (!Array.isArray(cart)) cart = [];
     } catch (error) {
       console.error("Error al leer el carrito:", error);
       cart = [];
@@ -43,12 +44,12 @@ export default function CakeCard({ item, isLoggedIn }) {
     const newItem = {
       _id: String(item._id),
       name: item.name,
-      price: getFinalPrice(item),
-      basePrice: Number(item.price) || 0,
+      price: finalPrice,
+      basePrice,
       image: item.image,
       description: item.description,
       ofer: item.ofer === true,
-      discountRate: Number(item.discountRate) || 0,
+      discountRate,
       quantity: 1,
     };
 
@@ -68,59 +69,65 @@ export default function CakeCard({ item, isLoggedIn }) {
       toast: true,
       position: "top-end",
       showConfirmButton: false,
-      timer: 3000,
+      timer: 2600,
       timerProgressBar: true,
-      didOpen: (toast) => {
-        toast.addEventListener("mouseenter", Swal.stopTimer);
-        toast.addEventListener("mouseleave", Swal.resumeTimer);
-      },
     });
 
     Toast.fire({
       icon: "success",
-      title: '<p class="toast-title">Producto agregado al carrito</p>',
-      color: "black",
+      title: "Producto agregado al carrito",
     });
   };
 
   return (
     <article className="product-card">
-      <div className="product-card__body">
-        {item.outstanding && (
-          <p className="product-card__featured-label">Destacado</p>
+      <div className="product-card__media">
+        {isOnSale && (
+          <span className="product-card__sale-badge">
+            {`-${Math.round(discountRate)}%`}
+          </span>
         )}
-
-        <h5 className="product-card__title">{item.name}</h5>
-
-        <img
-          src={item.image}
-          className="product-card__image"
-          alt={item.name}
-        />
-
-        <p className="product-card__description">{item.description}</p>
-
-        {item.ofer ? (
-          <>
-            <p className={priceClassName}>
-              <del>
-                Antes: <span className="product-card__price-value">${item.price}</span>
-              </del>
-            </p>
-
-            <p className={priceClassName}>
-              Ahora:{" "}
-              <span className="product-card__price-value">
-                ${getFinalPrice(item)}
-              </span>
-            </p>
-          </>
+        {item?.outstanding && !isOnSale && (
+          <span className="product-card__featured-badge">Destacado</span>
+        )}
+        {item?.image ? (
+          <img
+            src={item.image}
+            className="product-card__image"
+            alt={item.name || "Producto de Breskitchen"}
+            loading="lazy"
+          />
         ) : (
-          <p className={priceClassName}>
-            Precio:{" "}
-            <span className="product-card__price-value">${item.price}</span>
-          </p>
+          <div className="product-card__image-placeholder" role="img" aria-label="Imagen no disponible">
+            <span>Breskitchen</span>
+            <small>Imagen próximamente</small>
+          </div>
         )}
+      </div>
+
+      <div className="product-card__body">
+        <h3 className="product-card__title">{item?.name}</h3>
+
+        {item?.description && (
+          <p className="product-card__description">{item.description}</p>
+        )}
+
+        <div className="product-card__pricing">
+          {isOnSale ? (
+            <>
+              <span className="product-card__old-price">
+                {formatPrice(basePrice)}
+              </span>
+              <strong className="product-card__price product-card__price--sale">
+                {formatPrice(finalPrice)}
+              </strong>
+            </>
+          ) : (
+            <strong className="product-card__price">
+              {formatPrice(basePrice)}
+            </strong>
+          )}
+        </div>
       </div>
 
       <div className="product-card__actions">
@@ -129,7 +136,7 @@ export default function CakeCard({ item, isLoggedIn }) {
             to={`/editar-receta/${item._id}`}
             className="product-card__edit-button"
           >
-            Editar
+            Editar receta
           </Link>
         ) : (
           <button

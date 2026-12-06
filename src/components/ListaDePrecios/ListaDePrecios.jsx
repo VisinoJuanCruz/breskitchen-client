@@ -1,8 +1,9 @@
 
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import "./listaDePrecios.css";
 import { API_URL } from "../../api/config.js";
 import { Link } from "react-router-dom";
+import * as recipeApi from "../../api/recipe.api";
 
 const calculateIngredientCost = (cake) => {
   if (cake?.costCalculationValid === false) return null;
@@ -82,6 +83,46 @@ export default function ListaDePrecios({
   const [editedPrice, setEditedPrice] = useState("");
   const [savingPrice, setSavingPrice] = useState(false);
   const [searchTerm, setSearchTerm] = useState("");
+  const [adminCakes, setAdminCakes] = useState([]);
+  const [adminLoading, setAdminLoading] = useState(false);
+  const [adminError, setAdminError] = useState("");
+
+  useEffect(() => {
+    if (!isLoggedIn) {
+      setAdminCakes([]);
+      setAdminError("");
+      return undefined;
+    }
+
+    let isMounted = true;
+
+    const loadAdminCakes = async () => {
+      setAdminLoading(true);
+      setAdminError("");
+
+      try {
+        const result = await recipeApi.getAll();
+        if (isMounted) {
+          setAdminCakes(Array.isArray(result) ? result : []);
+        }
+      } catch (error) {
+        console.error("Error al cargar la lista administrativa:", error);
+        if (isMounted) {
+          setAdminError("No se pudieron cargar los costos. Volvé a iniciar sesión e intentá nuevamente.");
+        }
+      } finally {
+        if (isMounted) setAdminLoading(false);
+      }
+    };
+
+    loadAdminCakes();
+
+    return () => {
+      isMounted = false;
+    };
+  }, [isLoggedIn]);
+
+  const displayedCakes = isLoggedIn ? adminCakes : cakes;
 
   const [sortConfig, setSortConfig] = useState({
     key: null,
@@ -124,7 +165,7 @@ export default function ListaDePrecios({
   };
 
   const sortedCakes = useMemo(() => {
-    const result = [...cakes];
+    const result = [...displayedCakes];
 
     if (!sortConfig.key) return result;
 
@@ -154,7 +195,7 @@ export default function ListaDePrecios({
     });
 
     return result;
-  }, [cakes, sortConfig]);
+  }, [displayedCakes, sortConfig]);
 
   const filteredCakes = useMemo(() => {
     const normalizedSearch = searchTerm.trim().toLowerCase();
@@ -220,6 +261,13 @@ export default function ListaDePrecios({
           ? updatedCake
           : { ...cake, price: newPrice };
 
+      setAdminCakes((previousCakes) =>
+        previousCakes.map((item) =>
+          String(item._id) === String(cake._id)
+            ? { ...item, ...cakeToUpdate, totalCost: item.totalCost, costCalculationValid: item.costCalculationValid }
+            : item,
+        ),
+      );
       onCakeUpdated?.(cakeToUpdate);
 
       setEditingPrice(null);
@@ -246,7 +294,7 @@ export default function ListaDePrecios({
     </button>
   );
 
-  if (cakesLoading) {
+  if (isLoggedIn ? adminLoading : cakesLoading) {
     return (
       <main className="price-list-container">
         <header className="price-list-header">
@@ -327,6 +375,10 @@ export default function ListaDePrecios({
             </span>
           </div>
         </>
+      )}
+
+      {adminError && isLoggedIn && (
+        <p className="price-list-status" role="alert">{adminError}</p>
       )}
 
       <div className="price-list-table-wrapper">
