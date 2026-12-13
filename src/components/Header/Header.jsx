@@ -102,6 +102,12 @@ function Header({ onLogout, isLoggedIn, isAdmin = false, cakesInOfer = [] }) {
                 id="basic-nav-dropdown"
                 className="header-dropdown"
               >
+                <NavDropdown.Item as={Link} to="/catalog-admin">
+  Administrar catálogo
+</NavDropdown.Item>
+                <NavDropdown.Item as={Link} to="/customers">
+                  Clientes
+                </NavDropdown.Item>
                 <NavDropdown.Item as={Link} to="/stock">
                   Mis ingredientes
                 </NavDropdown.Item>

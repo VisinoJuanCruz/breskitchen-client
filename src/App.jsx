@@ -19,6 +19,8 @@ import EditRecipe from "./components/EditRecipe/EditRecipe";
 import Cart from "./components/Cart/Cart.jsx";
 import ListaDePrecios from "./components/ListaDePrecios/ListaDePrecios.jsx";
 import RequireAdmin from "./components/Auth/RequireAdmin.jsx";
+import CatalogAdmin from "./components/MiEmprendimiento/CatalogAdmin";
+import Customers from "./components/MiEmprendimiento/Customers";
 
 import { API_URL } from "./api/config.js";
 
@@ -185,10 +187,38 @@ function App() {
                 />
 
                 <Route
+                  path="/catalog-admin"
+                  element={
+                    <RequireAdmin
+                      isAuthenticated={isLoggedIn}
+                      isAdmin={isAdmin}
+                      authLoading={authLoading}
+                    >
+                      <CatalogAdmin />
+                    </RequireAdmin>
+                  }
+                />
+                <Route
                   path="/stock"
                   element={
-                    <RequireAdmin isAuthenticated={isLoggedIn} isAdmin={isAdmin} authLoading={authLoading}>
+                    <RequireAdmin
+                      isAuthenticated={isLoggedIn}
+                      isAdmin={isAdmin}
+                      authLoading={authLoading}
+                    >
                       <Stock />
+                    </RequireAdmin>
+                  }
+                />
+                <Route
+                  path="/customers"
+                  element={
+                    <RequireAdmin
+                      isAuthenticated={isLoggedIn}
+                      isAdmin={isAdmin}
+                      authLoading={authLoading}
+                    >
+                      <Customers />
                     </RequireAdmin>
                   }
                 />
@@ -196,7 +226,11 @@ function App() {
                 <Route
                   path="/add-ingredient"
                   element={
-                    <RequireAdmin isAuthenticated={isLoggedIn} isAdmin={isAdmin} authLoading={authLoading}>
+                    <RequireAdmin
+                      isAuthenticated={isLoggedIn}
+                      isAdmin={isAdmin}
+                      authLoading={authLoading}
+                    >
                       <IngredientForm />
                     </RequireAdmin>
                   }
@@ -205,7 +239,11 @@ function App() {
                 <Route
                   path="/add-recipe"
                   element={
-                    <RequireAdmin isAuthenticated={isLoggedIn} isAdmin={isAdmin} authLoading={authLoading}>
+                    <RequireAdmin
+                      isAuthenticated={isLoggedIn}
+                      isAdmin={isAdmin}
+                      authLoading={authLoading}
+                    >
                       <RecipeForm />
                     </RequireAdmin>
                   }
@@ -214,7 +252,11 @@ function App() {
                 <Route
                   path="/recipes"
                   element={
-                    <RequireAdmin isAuthenticated={isLoggedIn} isAdmin={isAdmin} authLoading={authLoading}>
+                    <RequireAdmin
+                      isAuthenticated={isLoggedIn}
+                      isAdmin={isAdmin}
+                      authLoading={authLoading}
+                    >
                       <Recipes />
                     </RequireAdmin>
                   }
@@ -223,7 +265,11 @@ function App() {
                 <Route
                   path="/editar-receta/:id"
                   element={
-                    <RequireAdmin isAuthenticated={isLoggedIn} isAdmin={isAdmin} authLoading={authLoading}>
+                    <RequireAdmin
+                      isAuthenticated={isLoggedIn}
+                      isAdmin={isAdmin}
+                      authLoading={authLoading}
+                    >
                       <EditRecipe onRecipeUpdated={fetchCakes} />
                     </RequireAdmin>
                   }

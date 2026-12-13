@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import Swal from "sweetalert2";
@@ -21,6 +20,9 @@ function IngredientForm() {
       unit: formData.get("unit"),
       unitPrice: Number(formData.get("unitPrice")),
       stock: Number(formData.get("stock")),
+      stockOperationId: globalThis.crypto?.randomUUID
+        ? globalThis.crypto.randomUUID()
+        : `ingredient-stock-${Date.now()}-${Math.random().toString(16).slice(2)}`,
       minStock: Number(formData.get("minStock")),
       defaultBrand: String(formData.get("defaultBrand") || "").trim(),
       defaultSupplier: String(formData.get("defaultSupplier") || "").trim(),
